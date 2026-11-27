@@ -92,6 +92,15 @@ The synthetic simulator and its implementation verification are complete in Issu
 - Results: all 30-update fits completed, reference parity exact. Primary mean signal failed 0/3; median h1 conditional reduction versus recursive RRR −19.90%, paired 95% interval [−22.54%,−17.43%]. Separate marginal coverage passed 3/3; learned NLL was worse than raw-OLS Gaussian and known Kalman, slow persistence underestimated, and likelihood gains tiny. Root 117 inspected.
 - Limitations: likelihood/stability/marginal coverage do not establish correct state semantics, conditional calibration or real-market validity. Fixed initialization/floors/update budget and learned-prior window reset remain constraints; no cause of failure isolated.
 
+## EXP-007 stochastic residuals — Issue #23
+
+- Hypothesis: a shared joint latent-innovation/spread-residual covariance adds useful uncertainty around unchanged recursive RRR means.
+- Scope: exactly roots 112/113/114 first 20 histories, unchanged EXP-005 mean fits with exact parameter parity, one paired 3x3 covariance and direct same-mean 12x12 second moment per root; [derivations and actual outcomes](exp-007.md).
+- Metrics: unchanged conditional/realized spread errors, marginal 90% coverage/width/native NLL, cross-horizon covariance and cumulative 12-week spread-sum diagnostics, residual dependence; paired root 120 h12 NLL bootstrap.
+- Stopping rule: code/protocol commit, persist validation before 119, single common fresh test and prescribed bootstrap, all outcomes/limitations, required validation and focused PR regardless of signal; no mean changes or covariance tuning.
+- Results: provisional feasibility passed 3/3; no mean changes or fit failures. H12 propagated NLL was slightly worse than same-mean direct covariance for every root; median excess +0.000314 nats, paired 95% interval [+0.000208,+0.000395]. Path covariance discrepancies were mixed and residual dependence remained. Root 119 inspected.
+- Limitations: an approximate encoded-process noise law, not an economic state-space identification; marginal feasibility does not establish superior covariance, conditional/joint calibration, real-market validity or portfolio scenarios.
+
 ## 4. Evaluation and failure analysis
 
 - Hypothesis: any observed benefit persists across held-out histories and predeclared stress scenarios.
