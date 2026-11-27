@@ -83,6 +83,15 @@ The synthetic simulator and its implementation verification are complete in Issu
 - Results: all fits completed; N20 retention failed (0/3). Separate N20 median h12 conditional reduction versus raw OLS was 18.97%, paired 95% interval [15.67%,22.17%], but one root slightly favored raw OLS. N50 passed 2/3 descriptive retention gates; stable near-stipulated spectra did not ensure N20 accuracy. Root115 inspected; nonmonotonic outcomes retained.
 - Limitations: favorable stationary synthetic distribution; three roots and dependent nested budgets are not real-market data requirements, training-population intervals, causal isolation or general superiority. No probabilistic calibration/Markov/economic-axis claims.
 
+## EXP-006 linear Gaussian estimation — Issue #21
+
+- Hypothesis: joint observation-only estimation improves N20 conditional predictions versus sequential RRR and yields useful marginal uncertainty.
+- Scope: roots 112/113/114 first 20 histories, one PCA initializer, exactly 30 EM updates per root, full covariance floor 1e-6; training-only RTS smoothing, causal four-window test 117; [derivations and actual outcomes](exp-006.md).
+- Metrics: conditional/realized forecast errors, separate diagnostic state recovery, spectrum/half-lives, native marginal 90% spread coverage/width/NLL, paired root 118 h1 conditional bootstrap.
+- Stopping rule: commit code/protocol, persist validation before 117, retain all three fits/failures and stop after fixed test/bootstrap, required validation, actual documentation and focused PR; no restarts/tuning/extra iterations.
+- Results: all 30-update fits completed, reference parity exact. Primary mean signal failed 0/3; median h1 conditional reduction versus recursive RRR −19.90%, paired 95% interval [−22.54%,−17.43%]. Separate marginal coverage passed 3/3; learned NLL was worse than raw-OLS Gaussian and known Kalman, slow persistence underestimated, and likelihood gains tiny. Root 117 inspected.
+- Limitations: likelihood/stability/marginal coverage do not establish correct state semantics, conditional calibration or real-market validity. Fixed initialization/floors/update budget and learned-prior window reset remain constraints; no cause of failure isolated.
+
 ## 4. Evaluation and failure analysis
 
 - Hypothesis: any observed benefit persists across held-out histories and predeclared stress scenarios.
