@@ -82,7 +82,7 @@ const paths = [
         <h1>The same widening.<br />A different story.</h1>
         <p class="intro">A credit spread rises by 30 basis points. Is something lasting getting worse—or is trading temporarily harder? The number alone does not tell us.</p>
       </div>
-      <aside class="note" aria-label="Illustration status"><strong>A specified world, not a measured market.</strong><p>This lesson derives a small weekly model and its mean paths. Every parameter is illustrative and provisional. No simulator, baseline, JEPA, or experiment is implemented.</p></aside>
+      <aside class="note" aria-label="Illustration status"><strong>A specified world, not a measured market.</strong><p>This lesson derives a small weekly model and its mean paths. Every parameter is illustrative and provisional. The Python simulator is implemented; baselines, JEPA, and experiments remain planned.</p></aside>
       <nav class="contents" aria-label="Lesson contents">
         <a href="#intuition">Intuition</a><a href="#state">State</a><a href="#observations">Observations</a><a href="#paths">Paths</a><a href="#ambiguity">Ambiguity</a><a href="#portfolio">Portfolio</a><a href="#learning">Learning</a>
       </nav>
@@ -110,7 +110,7 @@ const paths = [
     [ 1    0.2]
     [ 0.2  1 ]</pre>
         <p>The spread responds equally to both states: 30 bp per state unit. The equity-stress proxy x responds more to fundamentals; the bid-ask-stress proxy b responds more to liquidity. Each proxy is in standardized proxy units, not actual equity returns or quoted bid-ask spreads. Their total variances need not equal one.</p>
-        <details><summary>Measurement noise, units, and timing</summary><p>η<sub>t</sub> ~ N(0, R), with R = diag(9, 0.0625, 0.0625). The independent measurement-noise standard deviations are 3 bp for s, and 0.25 proxy units each for x and b. Errors are independent across weeks and indicators, and independent of the initial state and every innovation. Observations can still be correlated because they share hidden states.</p><p>The first H row is in bp per state unit; the other rows are in proxy units per state unit. A future simulator would draw q<sub>0</sub>, observe y<sub>0</sub>, then update the state and observe once per week. All loadings and noise choices are provisional.</p></details>
+        <details><summary>Measurement noise, units, and timing</summary><p>η<sub>t</sub> ~ N(0, R), with R = diag(9, 0.0625, 0.0625). The independent measurement-noise standard deviations are 3 bp for s, and 0.25 proxy units each for x and b. Errors are independent across weeks and indicators, and independent of the initial state and every innovation. Observations can still be correlated because they share hidden states.</p><p>The first H row is in bp per state unit; the other rows are in proxy units per state unit. The simulator draws q<sub>0</sub>, observes y<sub>0</sub>, then updates the state and observes once per week. All loadings and noise choices are provisional.</p></details>
         <p class="note">Gaussian levels have unbounded support: even a negative spread is possible. This is a local stylized model, not a market-calibrated generator.</p>
       </section>
       <section id="paths" aria-labelledby="paths-title">
@@ -147,7 +147,7 @@ det(O_s) = −405; rank(O_s) = 2.</pre>
         <span class="eyebrow">07 / Connect the mathematics to learning</span><h2 id="learning-title">Understanding needs more than a good forecast.</h2>
         <p>There are three distinct sources of uncertainty: imperfect observations of today's state; unknown future innovations even if today's state were known; and unknown structure, including the possibility that the real world violates this model. Parameter estimation adds uncertainty too. Mean paths are not confidence bands or guaranteed recoveries.</p>
         <dl>
-          <dt>Specified simulator · planned</dt><dd>The state and observation rules are known by construction. Their implementation is future work.</dd>
+          <dt>Specified simulator · implemented in Python</dt><dd>The state and observation rules are known by construction. They are implemented in Python; this lesson remains a static illustration.</dd>
           <dt>Kalman filter with known parameters · planned</dt><dd>A structural-information reference given A, H, Q, R, c and the initial distribution. It uses noisy observations, not hidden-state inputs, and would estimate a state distribution under the assumed model. A hidden-state oracle is a separate labeled reference.</dd>
           <dt>Fitted statistical baselines · planned</dt><dd>Estimate allowed parameters from training histories. Their information differs from the known-parameter reference and must be disclosed.</dd>
           <dt>JEPA · candidate, not implemented</dt><dd>A Joint Embedding Predictive Architecture would learn predictive representations from observable histories. Low latent loss alone does not establish useful or interpretable dynamics.</dd>

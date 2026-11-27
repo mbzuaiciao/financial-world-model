@@ -1,4 +1,5 @@
 """Research workspace for synthetic financial market dynamics.
 
-No simulator, learned model, or risk estimator is implemented yet.
+The simulator exposes observations separately from evaluation-only hidden states.
+Learned models and risk estimators are not implemented.
 """

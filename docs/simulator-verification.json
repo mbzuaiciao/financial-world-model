@@ -1,0 +1,149 @@
+{
+  "issue": 5,
+  "environment": {
+    "python": "3.12.11",
+    "numpy": "2.5.5",
+    "platform": "Darwin",
+    "machine": "arm64"
+  },
+  "diagnostic": {
+    "seed_root": 104,
+    "histories": 2000,
+    "observations_per_history": 100,
+    "weeks": "0..99",
+    "rng": "SeedSequence.spawn -> Generator(PCG64)",
+    "variance_sd_ddof": 0,
+    "lag_correlation": "pooled within-history pairs"
+  },
+  "checks": {
+    "fundamental_mean": {
+      "value": -0.004263336695635195,
+      "target": 0,
+      "absolute_tolerance": 0.06,
+      "units": "state units",
+      "passed": true
+    },
+    "fundamental_variance": {
+      "value": 0.9966548315526106,
+      "target": 1,
+      "absolute_tolerance": 0.1,
+      "units": "state units squared",
+      "passed": true
+    },
+    "fundamental_lag_one_correlation": {
+      "value": 0.9496974965387164,
+      "target": 0.95,
+      "absolute_tolerance": 0.03,
+      "units": "dimensionless",
+      "passed": true
+    },
+    "liquidity_mean": {
+      "value": -0.0028985846368484738,
+      "target": 0,
+      "absolute_tolerance": 0.06,
+      "units": "state units",
+      "passed": true
+    },
+    "liquidity_variance": {
+      "value": 0.9992796231966066,
+      "target": 1,
+      "absolute_tolerance": 0.1,
+      "units": "state units squared",
+      "passed": true
+    },
+    "liquidity_lag_one_correlation": {
+      "value": 0.5016671043911863,
+      "target": 0.5,
+      "absolute_tolerance": 0.03,
+      "units": "dimensionless",
+      "passed": true
+    },
+    "cross_state_correlation": {
+      "value": -0.003890965227376511,
+      "target": 0,
+      "absolute_tolerance": 0.06,
+      "units": "dimensionless",
+      "passed": true
+    },
+    "observation_spread_residual_mean": {
+      "value": 0.0025764196554497907,
+      "target": 0,
+      "absolute_tolerance": 0.15000000000000002,
+      "units": "bp",
+      "passed": true
+    },
+    "observation_spread_residual_sd": {
+      "value": 3.0029179039266745,
+      "target": 3.0,
+      "absolute_tolerance": 0.15000000000000002,
+      "units": "bp",
+      "passed": true
+    },
+    "observation_equity_proxy_residual_mean": {
+      "value": -0.0006825308461629739,
+      "target": 0,
+      "absolute_tolerance": 0.0125,
+      "units": "proxy units",
+      "passed": true
+    },
+    "observation_equity_proxy_residual_sd": {
+      "value": 0.25089564887107724,
+      "target": 0.25,
+      "absolute_tolerance": 0.0125,
+      "units": "proxy units",
+      "passed": true
+    },
+    "observation_bid_ask_proxy_residual_mean": {
+      "value": -0.00021762692483658455,
+      "target": 0,
+      "absolute_tolerance": 0.0125,
+      "units": "proxy units",
+      "passed": true
+    },
+    "observation_bid_ask_proxy_residual_sd": {
+      "value": 0.2502840103386642,
+      "target": 0.25,
+      "absolute_tolerance": 0.0125,
+      "units": "proxy units",
+      "passed": true
+    },
+    "transition_fundamental_residual_mean": {
+      "value": 4.5589844386158284e-05,
+      "target": 0,
+      "absolute_tolerance": 0.015612494995995997,
+      "units": "state units",
+      "passed": true
+    },
+    "transition_fundamental_residual_sd": {
+      "value": 0.31259717417433563,
+      "target": 0.3122498999199199,
+      "absolute_tolerance": 0.015612494995995997,
+      "units": "state units",
+      "passed": true
+    },
+    "transition_liquidity_residual_mean": {
+      "value": -0.0014921174422966893,
+      "target": 0,
+      "absolute_tolerance": 0.04330127018922193,
+      "units": "state units",
+      "passed": true
+    },
+    "transition_liquidity_residual_sd": {
+      "value": 0.864838117313351,
+      "target": 0.8660254037844386,
+      "absolute_tolerance": 0.04330127018922193,
+      "units": "state units",
+      "passed": true
+    },
+    "scenario_max_spread_error": {
+      "value": 0.0,
+      "target": 0,
+      "absolute_tolerance": 1e-09,
+      "units": "bp",
+      "passed": true
+    }
+  },
+  "negative_spread_fraction": 0.00924,
+  "all_passed": true,
+  "limitations": "Fixed-model implementation sanity checks, not formal inference or real-market validation. Negative spreads are allowed; no positivity gate."
+}
