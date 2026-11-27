@@ -1,0 +1,761 @@
+{
+  "experiment": "EXP-001",
+  "frozen_implementation_commit": "b115690cdefcbbe639c976d77cec97cd8909ee27",
+  "environment": {
+    "python": "3.12.11",
+    "numpy": "2.5.5",
+    "platform": "Darwin",
+    "machine": "arm64"
+  },
+  "protocol": {
+    "roots": {
+      "train": 101,
+      "validation": 102,
+      "test": 103
+    },
+    "histories": {
+      "train": 350,
+      "validation": 75,
+      "test": 75
+    },
+    "observations_per_history": 100,
+    "window_length": 4,
+    "origin_first": 3,
+    "origin_last_inclusive": 87,
+    "origins_per_history": 85,
+    "horizons": [
+      1,
+      4,
+      12
+    ],
+    "scaling": "train-only feature mean/std ddof=0, zero SD -> 1",
+    "ols": "affine multi-output lstsq rcond=None; separate horizon fits; no search",
+    "kalman": "known parameters; reset N(0,I) per window; no smoothing",
+    "probe_labels": "train only, evaluation diagnostics only",
+    "primary_threshold": 0.05,
+    "state_rmse_threshold_strict": 0.5,
+    "balanced_accuracy_threshold": 0.8,
+    "dominance_margin": 0.5
+  },
+  "test_root_status": "inspected: reused benchmark only; reserve a fresh confirmatory root in later work",
+  "validation": {
+    "histories": 75,
+    "origins_per_history": 85,
+    "total_origins": 6375,
+    "state_inference": {
+      "probe_last_observation_supervised": {
+        "fundamental": {
+          "rmse_state_units": 0.21829424931270855,
+          "r_squared": 0.9476991058817491
+        },
+        "liquidity": {
+          "rmse_state_units": 0.21900506959260033,
+          "r_squared": 0.9512937771434988
+        }
+      },
+      "probe_four_observations_supervised": {
+        "fundamental": {
+          "rmse_state_units": 0.19090320878560557,
+          "r_squared": 0.9600008299485758
+        },
+        "liquidity": {
+          "rmse_state_units": 0.19707572679205804,
+          "r_squared": 0.9605595020862334
+        }
+      },
+      "kalman_known": {
+        "fundamental": {
+          "rmse_state_units": 0.19079624951081742,
+          "r_squared": 0.9600456388727399
+        },
+        "liquidity": {
+          "rmse_state_units": 0.19699760135869698,
+          "r_squared": 0.9605907661621368
+        }
+      }
+    },
+    "mechanism_discrimination": {
+      "probe_last_observation_supervised": {
+        "balanced_accuracy": 0.9800333376073855,
+        "fundamental_recall": 0.9854545454545455,
+        "liquidity_recall": 0.9746121297602257,
+        "fundamental_count": 2475,
+        "liquidity_count": 2127,
+        "subset_size": 4602
+      },
+      "probe_four_observations_supervised": {
+        "balanced_accuracy": 0.9894106081976322,
+        "fundamental_recall": 0.9915151515151515,
+        "liquidity_recall": 0.9873060648801129,
+        "fundamental_count": 2475,
+        "liquidity_count": 2127,
+        "subset_size": 4602
+      },
+      "kalman_known": {
+        "balanced_accuracy": 0.9894106081976322,
+        "fundamental_recall": 0.9915151515151515,
+        "liquidity_recall": 0.9873060648801129,
+        "fundamental_count": 2475,
+        "liquidity_count": 2127,
+        "subset_size": 4602
+      }
+    },
+    "forecast": {
+      "persistence": {
+        "1": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 25.556291774260952,
+              "rmse": 32.05257375508261
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.4174875914777631,
+              "rmse": 0.5222835279656146
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 0.8559916431952272,
+              "rmse": 1.0722465697302397
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2475,
+              "mae": 26.38671516926392,
+              "rmse": 32.925662428845946
+            },
+            "liquidity_dominant": {
+              "count": 2127,
+              "mae": 26.444519512883964,
+              "rmse": 33.03924826066517
+            }
+          }
+        },
+        "4": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 35.98459993670478,
+              "rmse": 45.019427286337226
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.6057698980369645,
+              "rmse": 0.7615300495328732
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 1.1284203023036294,
+              "rmse": 1.4083341798353877
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2475,
+              "mae": 35.74871166569724,
+              "rmse": 44.865872786003784
+            },
+            "liquidity_dominant": {
+              "count": 2127,
+              "mae": 38.64053975304136,
+              "rmse": 47.834084387398335
+            }
+          }
+        },
+        "12": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 41.16807421768854,
+              "rmse": 51.20183150868785
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.8642594932372071,
+              "rmse": 1.0814675756404522
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 1.1617601004847056,
+              "rmse": 1.4526141973596969
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2475,
+              "mae": 42.33464627069479,
+              "rmse": 52.36831638479792
+            },
+            "liquidity_dominant": {
+              "count": 2127,
+              "mae": 40.99785332776914,
+              "rmse": 51.04401973199445
+            }
+          }
+        }
+      },
+      "linear_ols": {
+        "1": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 22.38463596582177,
+              "rmse": 28.092481757934312
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.37500361039145963,
+              "rmse": 0.47056103622216144
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 0.7270625376330571,
+              "rmse": 0.9084658738748093
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2475,
+              "mae": 22.621211992433818,
+              "rmse": 28.430514269165254
+            },
+            "liquidity_dominant": {
+              "count": 2127,
+              "mae": 22.856219434635783,
+              "rmse": 28.45239826148175
+            }
+          }
+        },
+        "4": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 27.849227872742247,
+              "rmse": 34.7171016355078
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.5438659073479759,
+              "rmse": 0.6799903963564566
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 0.819065324259926,
+              "rmse": 1.024223562917625
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2475,
+              "mae": 27.21072509898564,
+              "rmse": 33.85827819782968
+            },
+            "liquidity_dominant": {
+              "count": 2127,
+              "mae": 28.983769129753167,
+              "rmse": 35.995571241138556
+            }
+          }
+        },
+        "12": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 31.191733486342976,
+              "rmse": 38.96337923499094
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.7294338622255983,
+              "rmse": 0.9152409184613614
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 0.823765504821432,
+              "rmse": 1.0292012294216277
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2475,
+              "mae": 31.185927867700634,
+              "rmse": 38.903098458694025
+            },
+            "liquidity_dominant": {
+              "count": 2127,
+              "mae": 30.925449809153395,
+              "rmse": 38.635661064806285
+            }
+          }
+        }
+      },
+      "kalman_known": {
+        "1": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 22.377272409880035,
+              "rmse": 28.07894258317968
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.3749884956468268,
+              "rmse": 0.4703945889114564
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 0.726560203044469,
+              "rmse": 0.9078638946669572
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2475,
+              "mae": 22.609515929547378,
+              "rmse": 28.40928311062053
+            },
+            "liquidity_dominant": {
+              "count": 2127,
+              "mae": 22.853635827829237,
+              "rmse": 28.44975534082356
+            }
+          }
+        },
+        "4": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 27.843350183447164,
+              "rmse": 34.70398901601854
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.543824751325233,
+              "rmse": 0.6798555930289176
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 0.8188570089161352,
+              "rmse": 1.0236787353060521
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2475,
+              "mae": 27.216595916303312,
+              "rmse": 33.8620556008734
+            },
+            "liquidity_dominant": {
+              "count": 2127,
+              "mae": 28.965257674385395,
+              "rmse": 35.965550631107575
+            }
+          }
+        },
+        "12": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 31.197378325471277,
+              "rmse": 38.97016367060887
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.7295371148006211,
+              "rmse": 0.9153827148708892
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 0.8233152300844847,
+              "rmse": 1.028758478251622
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2475,
+              "mae": 31.1874361521373,
+              "rmse": 38.9085382256158
+            },
+            "liquidity_dominant": {
+              "count": 2127,
+              "mae": 30.94693866424388,
+              "rmse": 38.64543657672084
+            }
+          }
+        }
+      }
+    },
+    "conditional_spread_response_rmse_bp": {
+      "persistence": {
+        "1": 15.176159033045426,
+        "4": 28.482415075081104,
+        "12": 32.58998751890797
+      },
+      "linear_ols": {
+        "1": 3.2067149958465144,
+        "4": 4.402475395490226,
+        "12": 3.144921806238379
+      },
+      "kalman_known": {
+        "1": 3.154506288099415,
+        "4": 4.33978622991347,
+        "12": 3.091687591056333
+      }
+    },
+    "kalman_shared_posterior_covariance": [
+      [
+        0.03556461202036709,
+        -0.032126224040755214
+      ],
+      [
+        -0.032126224040755214,
+        0.037497710565988426
+      ]
+    ]
+  },
+  "protocol_frozen_before_test": true,
+  "test": {
+    "histories": 75,
+    "origins_per_history": 85,
+    "total_origins": 6375,
+    "state_inference": {
+      "probe_last_observation_supervised": {
+        "fundamental": {
+          "rmse_state_units": 0.2193323065087083,
+          "r_squared": 0.9493141581971704
+        },
+        "liquidity": {
+          "rmse_state_units": 0.2189926824447299,
+          "r_squared": 0.9524707591812082
+        }
+      },
+      "probe_four_observations_supervised": {
+        "fundamental": {
+          "rmse_state_units": 0.1900625645205665,
+          "r_squared": 0.9619394883554535
+        },
+        "liquidity": {
+          "rmse_state_units": 0.19561282150295295,
+          "r_squared": 0.9620775571518299
+        }
+      },
+      "kalman_known": {
+        "fundamental": {
+          "rmse_state_units": 0.19007568227026592,
+          "r_squared": 0.9619342344487127
+        },
+        "liquidity": {
+          "rmse_state_units": 0.19554657536371622,
+          "r_squared": 0.9621032383931412
+        }
+      }
+    },
+    "mechanism_discrimination": {
+      "probe_last_observation_supervised": {
+        "balanced_accuracy": 0.9775657754837712,
+        "fundamental_recall": 0.9783873649210307,
+        "liquidity_recall": 0.9767441860465116,
+        "fundamental_count": 2406,
+        "liquidity_count": 2236,
+        "subset_size": 4642
+      },
+      "probe_four_observations_supervised": {
+        "balanced_accuracy": 0.9867205495503935,
+        "fundamental_recall": 0.984621778886118,
+        "liquidity_recall": 0.988819320214669,
+        "fundamental_count": 2406,
+        "liquidity_count": 2236,
+        "subset_size": 4642
+      },
+      "kalman_known": {
+        "balanced_accuracy": 0.9867205495503935,
+        "fundamental_recall": 0.984621778886118,
+        "liquidity_recall": 0.988819320214669,
+        "fundamental_count": 2406,
+        "liquidity_count": 2236,
+        "subset_size": 4642
+      }
+    },
+    "forecast": {
+      "persistence": {
+        "1": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 25.70744126210811,
+              "rmse": 32.117802472488485
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.41255000759724714,
+              "rmse": 0.5165400193207954
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 0.8533981687173119,
+              "rmse": 1.0696918974477374
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2406,
+              "mae": 25.390084355372423,
+              "rmse": 31.601884668641432
+            },
+            "liquidity_dominant": {
+              "count": 2236,
+              "mae": 26.42898948155851,
+              "rmse": 33.172505242392546
+            }
+          }
+        },
+        "4": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 36.062713993371574,
+              "rmse": 44.94052846041956
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.5978452303505961,
+              "rmse": 0.7470170271989179
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 1.1348058564668029,
+              "rmse": 1.4236739287148281
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2406,
+              "mae": 37.14406295393938,
+              "rmse": 45.71592135045963
+            },
+            "liquidity_dominant": {
+              "count": 2236,
+              "mae": 36.74537696995366,
+              "rmse": 46.272829388293395
+            }
+          }
+        },
+        "12": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 40.29644793995222,
+              "rmse": 50.23790777991071
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.8335669413203254,
+              "rmse": 1.0445965317060104
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 1.1664467285667086,
+              "rmse": 1.4594684480470335
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2406,
+              "mae": 40.43929375083318,
+              "rmse": 50.39986473986321
+            },
+            "liquidity_dominant": {
+              "count": 2236,
+              "mae": 41.084957193671045,
+              "rmse": 51.35227463244296
+            }
+          }
+        }
+      },
+      "linear_ols": {
+        "1": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 22.48301946011162,
+              "rmse": 28.211470626394604
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.3695317462066455,
+              "rmse": 0.463264323799053
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 0.7264251073008854,
+              "rmse": 0.9128609194381551
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2406,
+              "mae": 21.83426893903547,
+              "rmse": 27.4286339397793
+            },
+            "liquidity_dominant": {
+              "count": 2236,
+              "mae": 22.678988044318626,
+              "rmse": 28.465985774966008
+            }
+          }
+        },
+        "4": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 27.737108645661444,
+              "rmse": 34.6947526102182
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.5340865067016823,
+              "rmse": 0.6691694020550355
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 0.8268375028352777,
+              "rmse": 1.0376070327571019
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2406,
+              "mae": 28.070397488364787,
+              "rmse": 34.9697125949313
+            },
+            "liquidity_dominant": {
+              "count": 2236,
+              "mae": 27.66685055765499,
+              "rmse": 34.608178085566294
+            }
+          }
+        },
+        "12": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 30.87369825839238,
+              "rmse": 38.531423382309484
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.717264134534973,
+              "rmse": 0.8933856341133495
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 0.8276964425059976,
+              "rmse": 1.0388964744151108
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2406,
+              "mae": 30.827709840408335,
+              "rmse": 38.46859263902829
+            },
+            "liquidity_dominant": {
+              "count": 2236,
+              "mae": 30.940810891686013,
+              "rmse": 38.672638586927945
+            }
+          }
+        }
+      },
+      "kalman_known": {
+        "1": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 22.471945309441214,
+              "rmse": 28.199704176930695
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.3694628359869758,
+              "rmse": 0.463125345523971
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 0.7258328647448535,
+              "rmse": 0.9124764717409266
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2406,
+              "mae": 21.821264238547144,
+              "rmse": 27.42179486711678
+            },
+            "liquidity_dominant": {
+              "count": 2236,
+              "mae": 22.660247902560776,
+              "rmse": 28.44083753959235
+            }
+          }
+        },
+        "4": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 27.733994419819638,
+              "rmse": 34.68858844274477
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.5339088335422669,
+              "rmse": 0.669110773136038
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 0.826653684872956,
+              "rmse": 1.037250897555712
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2406,
+              "mae": 28.061086927601227,
+              "rmse": 34.972081875668934
+            },
+            "liquidity_dominant": {
+              "count": 2236,
+              "mae": 27.658084954600675,
+              "rmse": 34.59166121575109
+            }
+          }
+        },
+        "12": {
+          "channels": {
+            "credit_spread_bp": {
+              "mae": 30.873038783013733,
+              "rmse": 38.52883820578263
+            },
+            "equity_stress_proxy_units": {
+              "mae": 0.7172551048404987,
+              "rmse": 0.8935541958322952
+            },
+            "bid_ask_stress_proxy_units": {
+              "mae": 0.8272906637378853,
+              "rmse": 1.0386296847089802
+            }
+          },
+          "spread_by_regime": {
+            "fundamental_dominant": {
+              "count": 2406,
+              "mae": 30.8211406458462,
+              "rmse": 38.45959521198343
+            },
+            "liquidity_dominant": {
+              "count": 2236,
+              "mae": 30.94743259078007,
+              "rmse": 38.682724056314804
+            }
+          }
+        }
+      }
+    },
+    "conditional_spread_response_rmse_bp": {
+      "persistence": {
+        "1": 15.363692134482973,
+        "4": 28.665579311900846,
+        "12": 32.525383362722756
+      },
+      "linear_ols": {
+        "1": 3.1859826275894445,
+        "4": 4.3843359459268605,
+        "12": 3.131833366539071
+      },
+      "kalman_known": {
+        "1": 3.142536136021079,
+        "4": 4.324051884869779,
+        "12": 3.0800142161648525
+      }
+    },
+    "kalman_shared_posterior_covariance": [
+      [
+        0.03556461202036709,
+        -0.032126224040755214
+      ],
+      [
+        -0.032126224040755214,
+        0.037497710565988426
+      ]
+    ]
+  },
+  "primary_contrast": {
+    "relative_improvement": 0.23302093807104074,
+    "percentile_95_interval": [
+      0.22091311565833607,
+      0.24507694466686505
+    ],
+    "seed_root": 106,
+    "replicates": 2000,
+    "unit": "fraction",
+    "resampling_unit": "paired whole test history, 85 origins retained",
+    "quantile_method": "linear",
+    "interval_crosses_zero": false,
+    "improvement_at_least_5_percent": true
+  },
+  "state_inference_signal": {
+    "each_rmse_below_0_5": true,
+    "balanced_accuracy_at_least_0_80": true
+  },
+  "status": "complete; usefulness thresholds are outcomes, not acceptance gates"
+}

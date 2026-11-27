@@ -38,14 +38,14 @@ The synthetic simulator and its implementation verification are complete in Issu
 - Results: recorded in [Explore verification notes](explore.md) and the PR.
 - Limitations: synthetic, uncalibrated educational illustrations; no empirical learning, portfolio-risk, causal, or formal usability validation. Hidden values are bundled for teaching, not secure behind the reveal control.
 
-## 2. Statistical baselines
+## 2. Statistical baselines — EXP-001 / Issue #9
 
-- Hypothesis: simple predictors explain enough dynamics to provide a meaningful bar for representation learning.
-- Scope: persistence and linear baselines plus a Kalman filter with explicit state/observation assumptions. Any hidden-state oracle must be labeled and reported separately.
-- Metrics: held-out observation forecast error by horizon and stress regime; compare with oracle results only as a diagnostic.
-- Stopping rule: freeze training-only preprocessing, tune on validation histories, and report the fixed baseline comparison on untouched test histories.
-- Results: pending.
-- Limitations: baseline quality depends on assumptions, observability, and tuning budget.
+- Hypothesis: correctly specified filtering supports useful state/conditional-dynamics inference; observable-only affine OLS offers a fairer reference for future learned representations.
+- Scope: persistence, per-horizon affine OLS, and a known-parameter Kalman filter; separate supervised evaluation-only state probes. No JEPA or fitted Kalman/EM.
+- Metrics: state RMSE/R², relative-state balanced accuracy on abs(f−l)>=0.5, conditional spread-response RMSE, and per-channel/per-regime forecast MAE/RMSE. [Exact protocol and equations](exp-001.md) fix windows, splits, thresholds, and whole-history bootstrap before test evaluation.
+- Stopping rule: retain all outcomes under the predeclared >=5% primary improvement and Kalman state/accuracy thresholds; report, mark test root 103 inspected, open the PR, then stop without retuning.
+- Results: 40 tests passed; the single frozen run completed without failures or retuning. Test 12-week spread RMSE: persistence 50.2379 bp, OLS 38.5314 bp; relative improvement 23.30%, paired 95% interval [22.09%,24.51%]. Kalman state RMSEs 0.1901/0.1955, balanced accuracy 0.9867. Both provisional signals passed; incomplete recovery and small finite-sample reversals are retained in the note/record. Root 103 is inspected.
+- Limitations: known-parameter Kalman is information-advantaged; state probes are supervised diagnostics. Synthetic bootstrap uncertainty is descriptive, not real-market inference. Later comparisons on root 103 reuse an inspected benchmark and require a new confirmatory root in a later issue if warranted.
 
 ## 3. Minimal JEPA
 
