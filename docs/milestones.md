@@ -38,14 +38,14 @@ The synthetic simulator and its implementation verification are complete in Issu
 - Results: recorded in [Explore verification notes](explore.md) and the PR.
 - Limitations: synthetic, uncalibrated educational illustrations; no empirical learning, portfolio-risk, causal, or formal usability validation. Hidden values are bundled for teaching, not secure behind the reveal control.
 
-## 2. Statistical baselines
+## 2. Statistical baselines — EXP-001 / Issue #9
 
-- Hypothesis: simple predictors explain enough dynamics to provide a meaningful bar for representation learning.
-- Scope: persistence and linear baselines plus a Kalman filter with explicit state/observation assumptions. Any hidden-state oracle must be labeled and reported separately.
-- Metrics: held-out observation forecast error by horizon and stress regime; compare with oracle results only as a diagnostic.
-- Stopping rule: freeze training-only preprocessing, tune on validation histories, and report the fixed baseline comparison on untouched test histories.
-- Results: pending.
-- Limitations: baseline quality depends on assumptions, observability, and tuning budget.
+- Hypothesis: correctly specified filtering supports useful state/conditional-dynamics inference; observable-only affine OLS offers a fairer reference for future learned representations.
+- Scope: persistence, per-horizon affine OLS, and a known-parameter Kalman filter; separate supervised evaluation-only state probes. No JEPA or fitted Kalman/EM.
+- Metrics: state RMSE/R², relative-state balanced accuracy on abs(f−l)>=0.5, conditional spread-response RMSE, and per-channel/per-regime forecast MAE/RMSE. [Exact protocol and equations](exp-001.md) fix windows, splits, thresholds, and whole-history bootstrap before test evaluation.
+- Stopping rule: retain all outcomes under the predeclared >=5% primary improvement and Kalman state/accuracy thresholds; report, mark test root 103 inspected, open the PR, then stop without retuning.
+- Results: pre-experiment 40 tests passed; fixed-run results are recorded in the EXP-001 note and machine-readable record after execution.
+- Limitations: known-parameter Kalman is information-advantaged; state probes are supervised diagnostics. Synthetic bootstrap uncertainty is descriptive, not real-market inference. Later comparisons on root 103 reuse an inspected benchmark and require a new confirmatory root in a later issue if warranted.
 
 ## 3. Minimal JEPA
 
