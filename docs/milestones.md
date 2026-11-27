@@ -65,6 +65,15 @@ The synthetic simulator and its implementation verification are complete in Issu
 - Results: locked sync/59 tests passed; exactly two RRR fits and the single fresh-test evaluation completed without failures. Primary signal passed: four-week liquidity RMSE 0.200396 vs median frozen JEPA 0.330160, reduction 39.30%, paired 95% interval [37.58%,41.48%]. Both RRRs passed usefulness; one-week did not improve liquidity and raw state probes remained slightly better. Frozen JEPA retained its liquidity deficit (3/3). About 0.025 s RRR fitting / 1.012 s experiment excluding imports, zero neural training. Root 108 inspected; 103/107 excluded.
 - Limitations: success would establish predictive compression feasibility here, not isolate a JEPA loss/architecture/optimization effect or establish real-market validity; failure would not prove an inherent tradeoff.
 
+## EXP-004 affine latent dynamics — Issue #17
+
+- Hypothesis: frozen four-week RRR coordinates support one learned affine transition and predictive readout with recursive mean forecasts near direct readouts.
+- Scope: observation-only NumPy affine fits, unchanged RRR encoder, direct RRR/raw OLS/persistence/known Kalman references; [protocol, mathematics and actual results](exp-004.md).
+- Metrics: native-channel/regime forecast errors, conditional spread-response ratios, eigenvalues/half-lives, latent-window errors and residual temporal dependence; root-111 paired whole-history interval.
+- Stopping rule: code/protocol commit, train 101, persist validation 102, evaluate fresh 110 once, report all outcomes and open focused PR regardless of result; no tuning or refits.
+- Results: provisional feasibility passed, spectral radius 0.949544 and conditional recursive/direct ratios 0.998976/0.995602 at h=4/12. Twelve-week relative excess −0.4398%, paired 95% interval [−0.6319%,−0.2360%]. Root 110 inspected. Realized forecasts do not uniformly improve; small nonzero residual correlations and growing latent rollout errors remain.
+- Limitations: no economic-axis identification, Markov proof, noise/generative model, causal interpretation, uncertainty calibration or real-market validity. All earlier records remain unchanged.
+
 ## 4. Evaluation and failure analysis
 
 - Hypothesis: any observed benefit persists across held-out histories and predeclared stress scenarios.
