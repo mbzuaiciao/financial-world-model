@@ -102,7 +102,7 @@ Fresh test root **107** is held until validation is reported; inspected root 103
 
 ## EXP-003 predictive compression control
 
-[EXP-003](docs/exp-003.md) freezes two NumPy rank-two reduced-rank regressions (four-week primary and one-week secondary targets), compares the existing frozen JEPA checkpoints without retraining, and uses fresh test root 108 with paired whole-history bootstrap. Run `uv run python scripts/run_reduced_rank.py` only once after committing the protocol; existing results prevent overwriting. Outcomes are pending the prescribed single run.
+[EXP-003](docs/exp-003.md) freezes two NumPy rank-two reduced-rank regressions (four-week primary and one-week secondary targets), compares the existing frozen JEPA checkpoints without retraining, and uses fresh test root 108 with paired whole-history bootstrap. Run `uv run python scripts/run_reduced_rank.py` only once after committing the protocol; existing results prevent overwriting. The single run passed the four-week primary signal: liquidity RMSE 0.200396 versus median frozen JEPA 0.330160 (39.30% reduction; paired 95% interval [37.58%,41.48%]). Both RRRs passed usefulness; one-week did not improve liquidity, and RRR remained slightly worse than the raw state probe. All three unchanged JEPA encoders retained their liquidity deficit on the same fresh histories. Root **108 is now inspected**. This shows predictive-compression feasibility in this world, without isolating the source of the JEPA deficit.
 
 ## Research roadmap
 
