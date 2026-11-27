@@ -22,8 +22,8 @@ Read this file and the current issue before each task. Preserve existing work.
 
 Each research issue must record: hypothesis, scope, metrics, stopping rule, results (including negative results), and limitations. Distinguish planned work from implemented and validated behavior.
 
-## Current initialization boundary
+## Current research boundary
 
-Issue #1 establishes documentation, a minimal Python package, and a static Astro frontend only. Do not implement a simulator, baselines, JEPA, or experiment machinery. Do not add servers, databases, paid APIs, GPU requirements, deployment, Metis changes, or a license without owner guidance.
+Issue #1 established documentation, a minimal Python package, and a static Astro frontend. Issue #3 permits a canonical mathematical specification, independently checked educational examples, and the static Learn page, with narrow README and milestone updates. Stop once that specification and page are complete and validated. Do not implement a simulator, baselines, JEPA, or experiment machinery. Do not add servers, databases, paid APIs, GPU requirements, deployment, Metis changes, or a license without owner guidance.
 
 Validate initialization with `uv sync`, `uv run pytest`, and, from `frontend/`, `npm ci` and `npm run build`. Inspect desktop and mobile layouts if tooling permits; report any visual or accessibility checks that were not performed.
