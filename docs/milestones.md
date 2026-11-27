@@ -1,6 +1,6 @@
 # Proposed research milestones
 
-These are proposals, not implemented capabilities or measured results. Turn each milestone into a bounded research issue before implementation. Predeclare exact configurations, seeds, metrics, and a decision threshold in that issue; the qualitative stopping rules here do not substitute for those choices. Record results and limitations even when the hypothesis fails.
+Modeling milestones remain proposals, not implemented capabilities or measured results. Issue #3 adds a mathematical specification and static educational lesson only. Turn each milestone into a bounded research issue before implementation. Predeclare exact configurations, split seeds, metrics, evaluation methods (including alignment/probes), and decision thresholds in that issue; the qualitative stopping rules here do not substitute for those choices. Record results and limitations even when the hypothesis fails.
 
 ## 0. Workspace initialization — Issue #1
 
@@ -10,6 +10,15 @@ These are proposals, not implemented capabilities or measured results. Turn each
 - Stopping rule: these checks pass, limitations are reported, and the change is submitted for review. No modeling implementation.
 - Results: record actual validation outcomes in the pull request.
 - Limitations: setup checks provide no evidence about financial modeling quality.
+
+## Mathematical foundations and Learn — Issue #3
+
+- Hypothesis: distinct hidden mechanisms can produce identical immediate spread widening but different subsequent dynamics.
+- Scope: [canonical mathematical specification](mathematical-foundations.md), static Learn page, independent arithmetic checks, and narrow documentation updates. No modeling implementation.
+- Metrics: verified equations, numerical examples, half-lives, and matrix ranks; passing required test/build checks and frontend inspection where available.
+- Stopping rule: complete and validate the note and lesson, submit for review, then stop.
+- Results: analytical examples establish the hypothesis within the specified model; software validation outcomes are recorded in the PR. No empirical results.
+- Limitations: illustrative provisional parameters, Gaussian levels that can become negative, no real-market validity or causal claim.
 
 ## 1. Synthetic credit market
 
@@ -42,7 +51,7 @@ These are proposals, not implemented capabilities or measured results. Turn each
 
 - Hypothesis: any observed benefit persists across held-out histories and predeclared stress scenarios.
 - Scope: robustness and failure analysis; hidden states may diagnose stress discrimination during evaluation only. Do not use test findings for further tuning without a new held-out test set.
-- Metrics: forecast error by horizon/regime, evaluation-only stress discrimination, and variability across seeds and scenarios.
+- Metrics: evaluation-only hidden-state recovery, stress discrimination, and conditional response fidelity as evidence about state/mechanism understanding; forecast error by horizon/regime is complementary. Report variability across seeds/scenarios. Neither forecast superiority nor low latent loss alone establishes understanding.
 - Stopping rule: report the predeclared comparisons, uncertainty, and failure cases, including inconclusive outcomes.
 - Results: pending.
 - Limitations: synthetic distribution shifts are finite and designed; robustness here does not demonstrate real-market transfer.

@@ -6,7 +6,7 @@ const milestones = [
   { title: 'Evidence before expansion', name: 'Evaluation & uncertainty', text: 'Evaluate independent histories and failure cases before considering scenario reasoning, portfolio risk, or Metis integration.' },
 ];
 const sections = [
-  { name: 'Learn', text: 'Explain the assumptions, concepts, and limits behind the research.' },
+  { name: 'Learn', text: 'Read the mathematical foundations: states, stress, observations, and portfolio implications.' },
   { name: 'Explore', text: 'Inspect synthetic observations and contrasting stress scenarios.' },
   { name: 'World Model', text: 'Understand candidate representations and their predictions.' },
   { name: 'Experiments', text: 'Read reproducible comparisons, including negative results.' },
@@ -88,6 +88,7 @@ const sections = [
     <header class="wrap">
       <span class="brand">Financial World Model</span>
       <nav aria-label="Main navigation">
+        <a href="/learn">Learn</a>
         <a href="#question">The question</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#principles">Principles</a>
@@ -103,10 +104,10 @@ const sections = [
         </div>
         <aside class="status" aria-label="Project status">
           <strong>Workspace initialized</strong>
-          <p>Python setup, documentation, and this static page are in place. Simulation, models, and experiments are planned. No results yet.</p>
+          <p>Python setup, mathematical foundations, and the static Learn lesson are in place. Simulation, models, and experiments are planned. No results yet.</p>
         </aside>
         <section id="question" class="question" aria-labelledby="question-title">
-          <div><span class="eyebrow">01 / The question</span><h2>Two kinds of stress.<br />One observable history.</h2></div>
+          <div><span class="eyebrow">01 / The question</span><h2 id="question-title">Two kinds of stress.<br />One observable history.</h2></div>
           <div>
             <p>Can a model distinguish persistent fundamental stress from transient liquidity stress—and predict what follows better than a simple baseline?</p>
             <details><summary>Simulator vs. learned world model</summary><p>A proposed simulator defines a synthetic market and its hidden states. A learned world model would infer dynamics from observable histories. Hidden states stay reserved for evaluation, except in explicitly labeled oracle baselines.</p></details>
@@ -116,21 +117,21 @@ const sections = [
         </section>
         <section id="roadmap" class="roadmap" aria-labelledby="roadmap-title">
           <span class="eyebrow">02 / Research roadmap</span>
-          <div class="section-heading"><h2>Small steps. Clear evidence.</h2><span class="planned">All planned</span></div>
+          <div class="section-heading"><h2 id="roadmap-title">Small steps. Clear evidence.</h2><span class="planned">All planned</span></div>
           <ol>{milestones.map((item) => <li><div><span class="eyebrow">{item.title}</span><h3>{item.name}</h3></div><p>{item.text}</p></li>)}</ol>
         </section>
       </div>
       <section class="future" aria-labelledby="future-title">
         <div class="wrap">
-          <span class="eyebrow">03 / Future workspace</span>
-          <div class="section-heading"><h2>A place to follow the work.</h2><span class="planned">Planned</span></div>
-          <p>These sections describe the intended direction. They are not available yet.</p>
-          <div class="future-grid">{sections.map((item) => <div><h3>{item.name}</h3><p>{item.text}</p></div>)}</div>
+          <span class="eyebrow">03 / Research workspace</span>
+          <div class="section-heading"><h2 id="future-title">A place to follow the work.</h2><span class="planned">Learn available</span></div>
+          <p>Start with the Learn lesson. Explore, World Model, and Experiments remain planned.</p>
+          <div class="future-grid">{sections.map((item) => <div><h3>{item.name === 'Learn' ? <a href="/learn">Learn</a> : item.name}</h3><p>{item.text}</p></div>)}</div>
         </div>
       </section>
       <section id="principles" class="wrap limits" aria-labelledby="principles-title">
         <span class="eyebrow">04 / Research principles</span>
-        <h2>Make the limits visible.</h2>
+        <h2 id="principles-title">Make the limits visible.</h2>
         <p>Independent simulation histories. Training-only preprocessing. Reproducible seeds and configurations. Simple baselines first. Negative results preserved.</p>
         <details><summary>What this research can—and cannot—claim</summary><p>No model has been evaluated here. Future synthetic results would be conditional on simulator assumptions. They would not demonstrate real-market validity, causal effects, trading performance, or calibrated portfolio risk.</p></details>
       </section>

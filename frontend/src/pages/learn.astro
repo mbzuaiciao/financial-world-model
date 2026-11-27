@@ -1,0 +1,163 @@
+---
+// Fixed analytical illustrations; no simulation or fitted model runs in this page.
+const paths = [
+  ['0', '130.000000', '130.000000', '−1,500,000.00', '−1,500,000.00'],
+  ['1', '128.500000', '115.000000', '−1,425,000.00', '−750,000.00'],
+  ['4', '124.435188', '101.875000', '−1,221,759.38', '−93,750.00'],
+  ['12', '116.210803', '100.007324', '−810,540.13', '−366.21'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Learn why identical credit spread widening can conceal different dynamics. A first-principles, synthetic mathematical illustration of stress, observations, and risk." />
+    <title>Learn — Two kinds of stress · Financial World Model</title>
+    <style>
+      :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1d302d; background: #fafbf8; line-height: 1.7; }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      a { color: #225e52; text-underline-offset: .25em; }
+      a:hover { text-decoration-thickness: 2px; }
+      :focus-visible { outline: 3px solid #225e52; outline-offset: 5px; }
+      .skip { position: absolute; left: 1rem; top: -5rem; background: white; padding: .7rem 1rem; z-index: 2; }
+      .skip:focus { top: 1rem; }
+      .wrap { width: min(1040px, calc(100% - 4rem)); margin-inline: auto; }
+      header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; border-bottom: 1px solid #d7dfd9; }
+      .brand { font-weight: 650; letter-spacing: -.03em; text-decoration: none; color: #1d302d; }
+      header nav { display: flex; gap: 1.5rem; }
+      .hero { padding-block: 5rem 3rem; max-width: 800px; }
+      .eyebrow { font-size: .75rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: #42665c; }
+      h1 { font-size: clamp(2.7rem, 6vw, 4.8rem); line-height: 1.08; letter-spacing: -.055em; font-weight: 550; margin: 1.2rem 0 1.8rem; }
+      h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); line-height: 1.2; letter-spacing: -.04em; font-weight: 550; margin: .8rem 0 1.5rem; }
+      h3 { font-size: 1.15rem; letter-spacing: -.02em; }
+      p, li, dd { max-width: 72ch; }
+      .intro { font-size: 1.25rem; color: #4c5c56; }
+      .note { background: #edf2ec; border: 1px solid #d7dfd9; border-radius: 1rem; padding: 1.25rem 1.5rem; }
+      .note p { margin: .4rem 0; }
+      .contents { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-block: 2rem 3rem; font-size: .9rem; }
+      section { padding-block: 3.5rem; border-top: 1px solid #d7dfd9; scroll-margin-top: 1rem; }
+      .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .two > div { min-width: 0; }
+      .two h3 { margin-bottom: .5rem; }
+      .equation { background: #edf2ec; border-left: 3px solid #42665c; padding: 1rem 1.25rem; margin-block: 1.5rem; font-size: 1.08rem; overflow-wrap: anywhere; }
+      .equation p { margin: .35rem 0; }
+      pre { white-space: pre-wrap; font-size: .95rem; line-height: 1.8; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+      details { border-block-start: 1px solid #cbd6cf; padding-block: 1.2rem; }
+      summary { cursor: pointer; font-weight: 600; }
+      details p { color: #4c5c56; }
+      dt { font-weight: 600; margin-top: 1.2rem; }
+      dd { margin: .3rem 0; color: #4c5c56; }
+      .tables { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+      table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+      caption { text-align: left; font-weight: 600; padding-bottom: 1rem; }
+      th, td { padding: .8rem .3rem; border-bottom: 1px solid #d7dfd9; text-align: right; }
+      th:first-child { text-align: left; }
+      thead th { font-size: .8rem; color: #426052; }
+      .small { font-size: .9rem; color: #4c5c56; }
+      ul { padding-left: 1.3rem; }
+      li { padding-block: .3rem; }
+      footer { padding-block: 2rem; border-top: 1px solid #d7dfd9; font-size: .85rem; color: #4c5c56; }
+      @media (max-width: 700px) {
+        .wrap { width: calc(100% - 2.5rem); }
+        header { align-items: flex-start; flex-direction: column; }
+        .hero { padding-block: 3rem 2rem; }
+        .two, .tables { grid-template-columns: 1fr; gap: 1rem; }
+        section { padding-block: 2.5rem; }
+        .equation { padding: .8rem 1rem; }
+        .note { padding: 1rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <a class="brand" href="/">Financial World Model</a>
+      <nav aria-label="Main navigation"><a href="/">Overview</a><a href="/learn" aria-current="page">Learn</a></nav>
+    </header>
+    <main id="main" class="wrap">
+      <div class="hero">
+        <span class="eyebrow">Learn / Mathematical foundations</span>
+        <h1>The same widening.<br />A different story.</h1>
+        <p class="intro">A credit spread rises by 30 basis points. Is something lasting getting worse—or is trading temporarily harder? The number alone does not tell us.</p>
+      </div>
+      <aside class="note" aria-label="Illustration status"><strong>A specified world, not a measured market.</strong><p>This lesson derives a small weekly model and its mean paths. Every parameter is illustrative and provisional. No simulator, baseline, JEPA, or experiment is implemented.</p></aside>
+      <nav class="contents" aria-label="Lesson contents">
+        <a href="#intuition">Intuition</a><a href="#state">State</a><a href="#observations">Observations</a><a href="#paths">Paths</a><a href="#ambiguity">Ambiguity</a><a href="#portfolio">Portfolio</a><a href="#learning">Learning</a>
+      </nav>
+      <section id="intuition" aria-labelledby="intuition-title">
+        <span class="eyebrow">01 / Start with the economics</span><h2 id="intuition-title">Price is a clue. Dynamics add context.</h2>
+        <p>A credit spread is the extra yield demanded for credit exposure relative to a reference rate. One basis point (bp) is 0.01 percentage point; 100 bp is 1 percentage point. Our normal reference spread is 100 bp.</p>
+        <div class="two"><div><h3>Fundamental credit stress</h3><p>Think of concern about borrowers' ability to repay. In this model, that stress fades slowly: 95% remains the following week, before fresh surprises.</p></div><div><h3>Liquidity stress</h3><p>Think of difficulty trading. Here it fades faster: 50% remains the following week, before fresh surprises. These economic labels are modeling assumptions.</p></div></div>
+        <p>The hypothesis is modest: different hidden mechanisms can cause equal immediate spread widening yet different later dynamics. We can establish that inside this model without claiming it describes real markets.</p>
+      </section>
+      <section id="state" aria-labelledby="state-title">
+        <span class="eyebrow">02 / Describe what persists</span><h2 id="state-title">Two hidden numbers. One week at a time.</h2>
+        <p>A <strong>state</strong> is a compact description of the system now. Let q<sub>t</sub> = (f<sub>t</sub>, l<sub>t</sub>)ᵀ collect fundamental stress and liquidity stress in a column. Time t counts weeks. Both components are dimensionless; positive means more stress relative to normal.</p>
+        <div class="equation" aria-label="State equations"><p>f<sub>t+1</sub> = 0.95 f<sub>t</sub> + ε<sup>f</sup><sub>t+1</sub></p><p>l<sub>t+1</sub> = 0.50 l<sub>t</sub> + ε<sup>l</sup><sub>t+1</sub></p><p>q<sub>t+1</sub> = A q<sub>t</sub> + ε<sub>t+1</sub></p></div>
+        <p>Each equation is an AR(1): retain a fraction of today's value, then add an <strong>innovation</strong> ε—a fresh, zero-mean surprise. The transition matrix A packages the retention rule. Its zero off-diagonal entries mean no cross-state transmission.</p>
+        <pre aria-label="Transition matrix">A = [0.95  0   ]
+    [0     0.50]</pre>
+        <details><summary>What does “normalized Gaussian state” mean?</summary><p>Choose q<sub>0</sub> ~ N(0, I₂). Innovations are independent across weeks and components, independent of q<sub>0</sub>, with covariance Q = diag(0.0975, 0.75). Their standard deviations are √0.0975 ≈ 0.312250 and √0.75 ≈ 0.866025 in state units.</p><p>For a scalar state with persistence ρ, stationary variance satisfies V = ρ²V + σ². Choosing σ² = 1 − ρ² makes V = 1. Our initial distribution is therefore stationary, with independent components. Normalization means zero stationary mean and unit variance, not values bounded between zero and one. These are stipulated scales, not fitted financial volatilities.</p></details>
+        <p>A <strong>conditional expectation</strong> averages over randomness left unknown after we specify information. Given the exact current state, the innovation averages to zero: E[q<sub>t+1</sub> | q<sub>t</sub>] = A q<sub>t</sub>. Observing a noisy spread is not the same as knowing that state.</p>
+      </section>
+      <section id="observations" aria-labelledby="observations-title">
+        <span class="eyebrow">03 / Measure imperfectly</span><h2 id="observations-title">The state is hidden. Its traces are visible.</h2>
+        <p>We observe y<sub>t</sub> = (s<sub>t</sub>, x<sub>t</sub>, b<sub>t</sub>)ᵀ: a spread and two standardized stress proxies. The <strong>observation matrix</strong> H gives their sensitivities to each hidden component. The intercept c sets their reference levels.</p>
+        <div class="equation"><p>y<sub>t</sub> = c + H q<sub>t</sub> + η<sub>t</sub></p><p>s<sub>t</sub> = 100 + 30 f<sub>t</sub> + 30 l<sub>t</sub> + η<sup>s</sup><sub>t</sub> <small>(bp)</small></p><p>x<sub>t</sub> = f<sub>t</sub> + 0.2 l<sub>t</sub> + η<sup>x</sup><sub>t</sub></p><p>b<sub>t</sub> = 0.2 f<sub>t</sub> + l<sub>t</sub> + η<sup>b</sup><sub>t</sub></p></div>
+        <pre aria-label="Observation matrix and intercept">H = [30   30 ]    c = (100, 0, 0)ᵀ
+    [ 1    0.2]
+    [ 0.2  1 ]</pre>
+        <p>The spread responds equally to both states: 30 bp per state unit. The equity-stress proxy x responds more to fundamentals; the bid-ask-stress proxy b responds more to liquidity. Each proxy is in standardized proxy units, not actual equity returns or quoted bid-ask spreads. Their total variances need not equal one.</p>
+        <details><summary>Measurement noise, units, and timing</summary><p>η<sub>t</sub> ~ N(0, R), with R = diag(9, 0.0625, 0.0625). The independent measurement-noise standard deviations are 3 bp for s, and 0.25 proxy units each for x and b. Errors are independent across weeks and indicators, and independent of the initial state and every innovation. Observations can still be correlated because they share hidden states.</p><p>The first H row is in bp per state unit; the other rows are in proxy units per state unit. A future simulator would draw q<sub>0</sub>, observe y<sub>0</sub>, then update the state and observe once per week. All loadings and noise choices are provisional.</p></details>
+        <p class="note">Gaussian levels have unbounded support: even a negative spread is possible. This is a local stylized model, not a market-calibrated generator.</p>
+      </section>
+      <section id="paths" aria-labelledby="paths-title">
+        <span class="eyebrow">04 / Follow an isolated shock</span><h2 id="paths-title">Equal at the start. Unequal as time passes.</h2>
+        <p>For this illustration, replace the random initial state with either q<sub>0</sub> = (1, 0) or (0, 1), starting from a pre-shock reference of (0, 0). This is a one-state-unit displacement, not a one-innovation-standard-deviation event.</p>
+        <p>One week retains ρ of the shock; a second retains ρ of that, giving ρ². After h weeks, h repeated retentions give ρ<sup>h</sup>. Future innovations and measurement errors have zero mean, so:</p>
+        <div class="equation"><p>E[q<sub>h</sub> | scenario] = A<sup>h</sup> q<sub>0</sub></p><p>E[s<sub>h</sub> | scenario] = 100 + 30 ρ<sup>h</sup></p><p>ρ = 0.95 for fundamentals; ρ = 0.50 for liquidity.</p></div>
+        <p>At h = 0 both mean spreads are <strong>130 bp</strong>: an equal 30 bp widening. The initial mean proxies differ: (x, b) = (1, 0.2) for fundamentals and (0.2, 1) for liquidity. Actual observations include noise.</p>
+        <table><caption>Illustrative conditional mean spreads · bp</caption><thead><tr><th scope="col">Week</th><th scope="col">Fundamental</th><th scope="col">Liquidity</th></tr></thead><tbody>{paths.map(row => <tr><th scope="row">{row[0]}</th><td>{row[1]}</td><td>{row[2]}</td></tr>)}</tbody></table>
+        <p class="small">Analytical mean paths, not simulated results. Random shocks still exist in the model; this deterministic illustration displays their zero-mean expectation.</p>
+        <details><summary>Derive the half-life and the full trajectory</summary><p>Half-life means halving the excess spread above 100 bp, not halving the spread level. Set ρ<sup>h</sup> = 0.5. Taking logs gives h log(ρ) = log(0.5), so h = log(0.5) / log(ρ): <strong>13.513407 weeks</strong> for fundamentals and <strong>1 week</strong> for liquidity. The first is a continuous interpolation; weekly fundamental samples first reach half or below at week 14.</p><p>Repeated substitution gives q<sub>h</sub> = A<sup>h</sup>q<sub>0</sub> + Σ<sub>j=1,…,h</sub> A<sup>h−j</sup>ε<sub>j</sub>. At h = 0 the sum is empty. Averaging over independent zero-mean innovations removes the sum; averaging over measurement noise then gives the spread formula.</p></details>
+      </section>
+      <section id="ambiguity" aria-labelledby="ambiguity-title">
+        <span class="eyebrow">05 / Separate information from certainty</span><h2 id="ambiguity-title">Can we tell the mechanisms apart?</h2>
+        <p>A single spread reveals f + l, not each component. With all three noiseless indicators and known H, the two proxy sensitivities already distinguish the components: their 2×2 determinant is 1 − 0.2² = 0.96. Thus H has rank 2—two independent state directions are visible.</p>
+        <p>Even spread-only observations contain more information over time, because the two states decay at different rates. The observability matrix stacks today's sensitivities and next week's sensitivities:</p>
+        <pre aria-label="Spread-only observability matrix">O_s = [H_s; H_s A]
+    = [30    30]
+      [28.5  15]
+det(O_s) = −405; rank(O_s) = 2.</pre>
+        <details><summary>Work through observability and its limits</summary><p>For the full observation system, O = [H; HA] is 6×2 and has rank 2 because H already has rank 2. HA has rows (28.5, 15), (0.95, 0.1), and (0.19, 0.5).</p><p>For spread alone without errors or innovations, define z<sub>0</sub> = (s<sub>0</sub> − 100)/30 and z<sub>1</sub> = (s<sub>1</sub> − 100)/30. Then z<sub>0</sub> = f<sub>0</sub> + l<sub>0</sub> and z<sub>1</sub> = 0.95 f<sub>0</sub> + 0.50 l<sub>0</sub>. Subtraction gives f<sub>0</sub> = (z<sub>1</sub> − 0.50 z<sub>0</sub>)/0.45 and l<sub>0</sub> = z<sub>0</sub> − f<sub>0</sub>. Equal persistence would make spread-only rows proportional and reduce their rank to 1.</p><p>This is a known, deterministic system's observability test. Finite noisy histories and unknown innovations do not guarantee exact recovery. Nor does observability identify unknown parameters from finite data. An arbitrary learned latent coordinate need not correspond to one economic mechanism.</p></details>
+        <p>Renaming or mixing hidden coordinates can preserve the observation process. For invertible T, q′ = Tq gives A′ = TAT⁻¹ and H′ = HT⁻¹, with transformed state and noise covariances. Economic interpretation needs assumptions and explicit evaluation; it does not come automatically from a learned embedding.</p>
+      </section>
+      <section id="portfolio" aria-labelledby="portfolio-title">
+        <span class="eyebrow">06 / Translate a path into exposure</span><h2 id="portfolio-title">The same initial loss. A different recovery.</h2>
+        <p>Consider duration-hedged long credit: hedge reference-rate duration while retaining credit spread exposure. Define <strong>CS01 = $50,000/bp</strong> as a positive dollar loss per basis point widening. This explicit sign convention uses a fixed first-order sensitivity.</p>
+        <div class="equation"><p>Π<sub>h</sub> = −CS01 × (s<sub>h</sub> − 100)</p><p>E[Π<sub>h</sub> | scenario] = −$1,500,000 × ρ<sup>h</sup></p></div>
+        <p>Both scenarios start with a <strong>$1.5m loss</strong>. Π is the cumulative mark-to-market P&amp;L relative to the pre-shock baseline, not the total portfolio value or this week's P&amp;L.</p>
+        <table><caption>Illustrative cumulative mean P&amp;L · dollars</caption><thead><tr><th scope="col">Week</th><th scope="col">Fundamental</th><th scope="col">Liquidity</th></tr></thead><tbody>{paths.map(row => <tr><th scope="row">{row[0]}</th><td>{row[3]}</td><td>{row[4]}</td></tr>)}</tbody></table>
+        <p class="small">Calculated from unrounded spreads, then rounded to cents. Display ties are rounded away from zero. No carry, default, convexity, hedge basis, or subsequent random shocks in this deterministic illustration.</p>
+        <details><summary>Level vs. incremental P&amp;L</summary><p>The weekly increment is ΔΠ<sub>h</sub> = Π<sub>h</sub> − Π<sub>h−1</sub> = −CS01 × (s<sub>h</sub> − s<sub>h−1</sub>), for h ≥ 1. From week 0 to week 1, mean incremental P&amp;L is +$75,000 for fundamentals and +$750,000 for liquidity. These gains reduce the initial loss; cumulative P&amp;L remains negative.</p><p>Real credit portfolios have other exposures and changing sensitivities. A duration hedge does not remove all risk. These examples are neither calibrated risk estimates nor trading advice.</p></details>
+      </section>
+      <section id="learning" aria-labelledby="learning-title">
+        <span class="eyebrow">07 / Connect the mathematics to learning</span><h2 id="learning-title">Understanding needs more than a good forecast.</h2>
+        <p>There are three distinct sources of uncertainty: imperfect observations of today's state; unknown future innovations even if today's state were known; and unknown structure, including the possibility that the real world violates this model. Parameter estimation adds uncertainty too. Mean paths are not confidence bands or guaranteed recoveries.</p>
+        <dl>
+          <dt>Specified simulator · planned</dt><dd>The state and observation rules are known by construction. Their implementation is future work.</dd>
+          <dt>Kalman filter with known parameters · planned</dt><dd>A structural-information reference given A, H, Q, R, c and the initial distribution. It uses noisy observations, not hidden-state inputs, and would estimate a state distribution under the assumed model. A hidden-state oracle is a separate labeled reference.</dd>
+          <dt>Fitted statistical baselines · planned</dt><dd>Estimate allowed parameters from training histories. Their information differs from the known-parameter reference and must be disclosed.</dd>
+          <dt>JEPA · candidate, not implemented</dt><dd>A Joint Embedding Predictive Architecture would learn predictive representations from observable histories. Low latent loss alone does not establish useful or interpretable dynamics.</dd>
+        </dl>
+        <p>Future evaluation should examine evaluation-only hidden-state recovery, stress discrimination, and conditional response fidelity, alongside forecast error. Neither forecasting superiority nor low latent loss alone establishes mechanism understanding.</p>
+        <p>Future issues must predeclare exact thresholds, split seeds, and evaluation methods, including any alignment or probe. Use independent histories and training-only preprocessing; reserve hidden states for evaluation except explicitly labeled oracles. No experiments are designed or executed in this lesson.</p>
+        <aside class="note"><strong>A scenario is not real-world causal evidence.</strong><p>These are imposed shocks inside stipulated equations. They do not establish real-market mechanisms, causal effects, or investment performance.</p></aside>
+      </section>
+      <section aria-labelledby="references-title"><span class="eyebrow">Further reading</span><h2 id="references-title">Check the assumptions. Follow the derivation.</h2><p>The canonical specification is <code>docs/mathematical-foundations.md</code> in the repository. It records the equations, assumptions, timing, and verification method. All displayed values are analytical illustrations.</p><ul><li><a href="https://hankyang.seas.harvard.edu/OptimalControlEstimation/app-lti-system-theory.html">Harvard: linear system theory and observability</a> — the standard rank criterion.</li><li><a href="https://www.cmegroup.com/articles/2024/using-bloomberg-credit-futures-in-credit-portfolio-risk-management.html">CME: credit portfolio risk management</a> — spread sensitivity and reference-rate exposure. Our dollar size and positive-loss CS01 convention are stipulated.</li></ul></section>
+    </main>
+    <footer class="wrap"><a href="/">Back to the research overview</a><p>Financial World Model · Synthetic first. Evidence before complexity.</p></footer>
+  </body>
+</html>
