@@ -1,0 +1,140 @@
+---
+const milestones = [
+  { title: 'A controlled starting point', name: 'Synthetic credit market', text: 'Separate persistent fundamental stress from short-lived liquidity stress in a deliberately small simulated market.' },
+  { title: 'A simple bar to clear', name: 'Statistical baselines', text: 'Start with persistence, linear predictors, and a Kalman filter. Add complexity only when the evidence calls for it.' },
+  { title: 'A candidate, not a commitment', name: 'Minimal JEPA', text: 'Test whether predictive representations improve on the baselines. Keep negative and inconclusive results.' },
+  { title: 'Evidence before expansion', name: 'Evaluation & uncertainty', text: 'Evaluate independent histories and failure cases before considering scenario reasoning, portfolio risk, or Metis integration.' },
+];
+const sections = [
+  { name: 'Learn', text: 'Explain the assumptions, concepts, and limits behind the research.' },
+  { name: 'Explore', text: 'Inspect synthetic observations and contrasting stress scenarios.' },
+  { name: 'World Model', text: 'Understand candidate representations and their predictions.' },
+  { name: 'Experiments', text: 'Read reproducible comparisons, including negative results.' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A research workspace for learning synthetic financial market dynamics. Explore the research question, principles, and proposed roadmap." />
+    <title>Financial World Model — Research begins with questions</title>
+    <style>
+      :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1d302d; background: #fafbf8; line-height: 1.6; }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      a { color: #225e52; text-underline-offset: .25em; }
+      a:hover { text-decoration-thickness: 2px; }
+      :focus-visible { outline: 3px solid #225e52; outline-offset: 5px; }
+      .skip { position: absolute; left: 1rem; top: -5rem; background: white; padding: .7rem 1rem; z-index: 2; }
+      .skip:focus { top: 1rem; }
+      .wrap { width: min(1120px, calc(100% - 4rem)); margin-inline: auto; }
+      header { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.5rem; border-bottom: 1px solid #d7dfd9; }
+      .brand { font-weight: 650; letter-spacing: -.03em; }
+      nav { display: flex; gap: 1.5rem; font-size: .9rem; }
+      nav a { text-decoration: none; }
+      .hero { padding-block: 6.5rem 5rem; max-width: 900px; }
+      .eyebrow { font-size: .75rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: #42665c; }
+      h1 { font-size: clamp(2.8rem, 6.5vw, 5.3rem); line-height: 1.06; letter-spacing: -.055em; font-weight: 550; margin: 1.4rem 0 1.8rem; max-width: 850px; }
+      .intro { font-size: clamp(1.1rem, 2vw, 1.4rem); color: #4c5c56; max-width: 680px; }
+      .button { display: inline-block; background: #225e52; color: white; border-radius: 99px; padding: .8rem 1.3rem; text-decoration: none; margin-top: 1.4rem; }
+      .status { display: flex; align-items: baseline; gap: 1.5rem; background: #edf2ec; border: 1px solid #d7dfd9; border-radius: 1rem; padding: 1.4rem 1.7rem; }
+      .status strong { white-space: nowrap; font-size: .85rem; }
+      .status p { margin: 0; color: #4c5c56; font-size: .95rem; }
+      section { padding-block: 4.5rem; scroll-margin-top: 2rem; }
+      h2 { font-weight: 550; font-size: clamp(1.9rem, 3.5vw, 2.7rem); line-height: 1.15; letter-spacing: -.04em; margin: .7rem 0 1.5rem; }
+      h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; }
+      p { max-width: 70ch; }
+      .question { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; }
+      .question > div > p { color: #4c5c56; }
+      details { border-top: 1px solid #cbd6cf; padding-block: 1rem; }
+      details:last-child { border-bottom: 1px solid #cbd6cf; }
+      summary { cursor: pointer; font-weight: 600; padding-right: .4rem; }
+      details p { color: #4c5c56; font-size: .95rem; margin-bottom: .2rem; }
+      .roadmap { border-top: 1px solid #d7dfd9; }
+      .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+      .planned { font-size: .75rem; border: 1px solid #b9c7be; border-radius: 99px; padding: .2rem .65rem; color: #426052; white-space: nowrap; }
+      ol { list-style: none; padding: 0; margin: 2rem 0 0; counter-reset: step; }
+      li { counter-increment: step; display: grid; grid-template-columns: 3rem 1fr 1.1fr; gap: 1.5rem; padding-block: 1.8rem; border-top: 1px solid #d7dfd9; }
+      li::before { content: '0' counter(step); font-size: .8rem; color: #42665c; padding-top: .2rem; }
+      li h3 { margin: .2rem 0; }
+      li p { margin: 0; color: #4c5c56; font-size: .95rem; }
+      li .eyebrow { font-size: .65rem; }
+      .future { background: #edf2ec; }
+      .future-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 2.5rem; }
+      .future-grid h3 { margin-bottom: .4rem; }
+      .future-grid p { font-size: .9rem; color: #4c5c56; }
+      .limits { padding-block: 3rem; }
+      .limits p { color: #4c5c56; }
+      footer { border-top: 1px solid #d7dfd9; padding-block: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; font-size: .8rem; color: #4c5c56; }
+      @media (max-width: 700px) {
+        .wrap { width: calc(100% - 2.5rem); }
+        header { align-items: flex-start; flex-direction: column; gap: .8rem; }
+        nav { gap: 1.25rem; flex-wrap: wrap; }
+        .hero { padding-block: 4rem 3rem; }
+        section { padding-block: 3rem; }
+        .status { flex-direction: column; gap: .4rem; padding: 1.2rem; }
+        .question { grid-template-columns: 1fr; gap: 1rem; }
+        li { grid-template-columns: 2rem 1fr; gap: .8rem; }
+        li > p { grid-column: 2; }
+        .future-grid { grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
+        footer { flex-direction: column; }
+      }
+      @media (max-width: 360px) { .future-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <span class="brand">Financial World Model</span>
+      <nav aria-label="Main navigation">
+        <a href="#question">The question</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#principles">Principles</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="wrap">
+        <div class="hero">
+          <span class="eyebrow">An open research question</span>
+          <h1>Understand the dynamics.<br />Respect the uncertainty.</h1>
+          <p class="intro">A research workspace for learning financial market dynamics, starting with synthetic credit markets and a simple question: what can we learn from how stress unfolds?</p>
+          <a class="button" href="#roadmap">Explore the research plan <span aria-hidden="true">↗</span></a>
+        </div>
+        <aside class="status" aria-label="Project status">
+          <strong>Workspace initialized</strong>
+          <p>Python setup, documentation, and this static page are in place. Simulation, models, and experiments are planned. No results yet.</p>
+        </aside>
+        <section id="question" class="question" aria-labelledby="question-title">
+          <div><span class="eyebrow">01 / The question</span><h2>Two kinds of stress.<br />One observable history.</h2></div>
+          <div>
+            <p>Can a model distinguish persistent fundamental stress from transient liquidity stress—and predict what follows better than a simple baseline?</p>
+            <details><summary>Simulator vs. learned world model</summary><p>A proposed simulator defines a synthetic market and its hidden states. A learned world model would infer dynamics from observable histories. Hidden states stay reserved for evaluation, except in explicitly labeled oracle baselines.</p></details>
+            <details><summary>Why start with synthetic credit markets?</summary><p>A controlled setting lets us specify assumptions and inspect failure cases. It cannot establish that the same mechanisms or results hold in real markets.</p></details>
+            <details><summary>Where does JEPA fit?</summary><p>A Joint Embedding Predictive Architecture is one candidate for learning predictive representations. Its value must be tested against simple statistical methods, including a Kalman filter.</p></details>
+          </div>
+        </section>
+        <section id="roadmap" class="roadmap" aria-labelledby="roadmap-title">
+          <span class="eyebrow">02 / Research roadmap</span>
+          <div class="section-heading"><h2>Small steps. Clear evidence.</h2><span class="planned">All planned</span></div>
+          <ol>{milestones.map((item) => <li><div><span class="eyebrow">{item.title}</span><h3>{item.name}</h3></div><p>{item.text}</p></li>)}</ol>
+        </section>
+      </div>
+      <section class="future" aria-labelledby="future-title">
+        <div class="wrap">
+          <span class="eyebrow">03 / Future workspace</span>
+          <div class="section-heading"><h2>A place to follow the work.</h2><span class="planned">Planned</span></div>
+          <p>These sections describe the intended direction. They are not available yet.</p>
+          <div class="future-grid">{sections.map((item) => <div><h3>{item.name}</h3><p>{item.text}</p></div>)}</div>
+        </div>
+      </section>
+      <section id="principles" class="wrap limits" aria-labelledby="principles-title">
+        <span class="eyebrow">04 / Research principles</span>
+        <h2>Make the limits visible.</h2>
+        <p>Independent simulation histories. Training-only preprocessing. Reproducible seeds and configurations. Simple baselines first. Negative results preserved.</p>
+        <details><summary>What this research can—and cannot—claim</summary><p>No model has been evaluated here. Future synthetic results would be conditional on simulator assumptions. They would not demonstrate real-market validity, causal effects, trading performance, or calibrated portfolio risk.</p></details>
+      </section>
+    </main>
+    <footer class="wrap"><span>Financial World Model · Research workspace</span><span>Synthetic first. Evidence before complexity.</span></footer>
+  </body>
+</html>

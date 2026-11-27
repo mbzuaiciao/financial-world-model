@@ -1,0 +1,17 @@
+[project]
+name = "financial-world-model"
+version = "0.1.0"
+description = "A synthetic-market research workspace for learning dynamics and studying risk."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest>=8.3,<9"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
