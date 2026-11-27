@@ -1,6 +1,6 @@
 # Financial World Model
 
-A minimal research workspace for learning financial market dynamics and reasoning about portfolio risk under uncertainty. **Simulator and education:** the Python package generates reproducible synthetic credit histories and deterministic stress scenarios; the static Astro frontend includes an overview, Learn lesson, and interactive Explore page backed by a committed educational export. Persistence, fitted affine OLS, and known-parameter Kalman filtering are implemented for EXP-001. No JEPA or portfolio risk engine is implemented.
+A minimal research workspace for learning financial market dynamics and reasoning about portfolio risk under uncertainty. **Simulator and education:** the Python package generates reproducible synthetic credit histories and deterministic stress scenarios; the static Astro frontend includes an overview, Learn lesson, and interactive Explore page backed by a committed educational export. Persistence, fitted affine OLS, and known-parameter Kalman filtering are implemented for EXP-001. EXP-002 adds one fixed two-dimensional temporal JEPA-style candidate with matched random and PCA controls. No portfolio risk engine is implemented.
 
 ## Research question
 
@@ -87,13 +87,26 @@ uv run python scripts/run_baselines.py
 
 The runner records validation before test and refuses to overwrite `docs/exp-001-results.json`. Once EXP-001 evaluates root 103, later use is a reused benchmark, not a fresh blind test. No tuning is permitted against its results. Statistical usefulness thresholds are provisional outcomes; negative results must be retained. No new runtime dependencies are needed. The recorded test run reduced 12-week spread RMSE from 50.2379 to 38.5314 bp (23.30%; paired 95% interval [22.09%, 24.51%]). Kalman state RMSEs were 0.1901/0.1955 with balanced accuracy 0.9867 on the prescribed subset. Both provisional signals passed; incomplete recovery and finite-sample method reversals remain documented in the note. Root 103 is now **inspected**.
 
+## EXP-002 compact representations
+
+See [the fixed EXP-002 protocol and JEPA derivation](docs/exp-002.md). Representation training uses **only training observations**; frozen forecast readouts and supervised evaluation-only state probes are fitted afterward. Exactly three prescribed seeds are compared with matched initial encoders, two-component PCA, and unchanged statistical references. Compact state/dynamics usefulness is the primary question; forecasting superiority is complementary.
+
+```sh
+uv sync --locked
+uv run pytest
+# Once, after committing implementation/protocol with a clean working tree:
+uv run python scripts/run_jepa.py
+```
+
+Fresh test root **107** is held until validation is reported; inspected root 103 is not generated/scored by EXP-002. The runner retains progress/failure and refuses existing results/artifacts, preventing silent additional runs. `docs/exp-002-results.json` records every fixed seed/control, collapse diagnostic, loss/cost, median/range, and decision. Tiny NPZ checkpoints retain matched initial/final encoders, not bulk data. PyTorch is the only added direct dependency. The fixed run completed: compact usefulness **failed (0/3 seeds)** due to liquidity-state error, while the separate descriptive learning-benefit thresholds against random/PCA passed. Median trained 12-week conditional RMSE was 3.2486 bp versus PCA 5.9814 and matched-random median 12.9868; this does not override the failed primary signal or establish a need for JEPA. Root **107 is now inspected**. No search, extra runs or test-driven tuning occurred.
+
 ## Research roadmap
 
-The [canonical mathematical note](docs/mathematical-foundations.md) specifies the weekly synthetic world and independently checked analytical examples. Run the frontend and open `/learn` for the accessible lesson. This is mathematical exposition, not empirical validation. The simulator below is **implemented**; persistence/OLS/Kalman references are **implemented for EXP-001**; JEPA and subsequent learned-model evaluation remain **planned**. See [proposed milestones](docs/milestones.md) for hypotheses, metrics, stopping rules, and limitations.
+The [canonical mathematical note](docs/mathematical-foundations.md) specifies the weekly synthetic world and independently checked analytical examples. Run the frontend and open `/learn` for the accessible lesson. This is mathematical exposition, not empirical validation. The simulator below is **implemented**; persistence/OLS/Kalman references are **implemented for EXP-001**; the bounded EXP-002 temporal JEPA candidate is **implemented**, with outcomes documented separately; broader learned-model work remains **planned**. See [proposed milestones](docs/milestones.md) for hypotheses, metrics, stopping rules, and limitations.
 
 1. **Implemented:** synthetic credit market with persistent fundamental stress and transient liquidity stress, independent seeded histories, and separate deterministic conditional-mean scenarios.
 2. **Implemented for EXP-001:** persistence, fitted observable-only affine predictors, and the known-parameter Kalman structural reference. Supervised state probes are evaluation-only diagnostics; no hidden-state oracle is required.
-3. Minimal JEPA: test whether learning predictive representations offers measurable benefit over those baselines.
+3. **EXP-002:** test compact self-supervised representation usefulness against matched random encoders, PCA and raw-window references, without assuming JEPA is needed.
 4. Evaluation: examine evaluation-only hidden-state recovery, stress discrimination, and conditional response fidelity alongside forecast error, robustness, and failure cases. Use frozen training-only preprocessing. Future issues must predeclare exact thresholds, split seeds, and evaluation methods, including any alignment/probe procedures; no experiments are designed here.
 5. Eventually: uncertainty and scenario reasoning for portfolio risk; consider Metis integration only after useful evidence exists.
 
@@ -103,4 +116,4 @@ The substantive **Learn** and educational **Explore** pages are linked from the 
 
 Synthetic experiments test behavior under assumptions we choose. They do not establish real-market validity, causal identification, trading performance, calibrated risk estimates, or investment advice. EXP-001 evaluates only synthetic statistical references; it provides no real-market validation. Preserve negative and inconclusive findings and distinguish oracle information from observable inputs.
 
-Follow [AGENTS.md](AGENTS.md). Each research issue records its hypothesis, scope, metrics, stopping rule, results, and limitations. Issue #9 stops at the fixed EXP-001 comparison and mathematical/results note after validation and review submission. JEPA, fitted Kalman/EM, smoothing, new frontend functionality, a portfolio risk engine, and generalized experiment infrastructure remain outside this scope. No license has been selected; the owner must decide before one is added.
+Follow [AGENTS.md](AGENTS.md). Each research issue records its hypothesis, scope, metrics, stopping rule, results, and limitations. Issue #11 stops after the three fixed EXP-002 runs, matched controls/PCA, single fresh-test comparison, full results/cost note, and review submission. Additional runs/search, fitted Kalman/EM, smoothing, new frontend functionality, a portfolio risk engine, and generalized experiment infrastructure remain outside this scope. No license has been selected; the owner must decide before one is added.

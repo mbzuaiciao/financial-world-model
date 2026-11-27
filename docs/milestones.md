@@ -47,14 +47,14 @@ The synthetic simulator and its implementation verification are complete in Issu
 - Results: 40 tests passed; the single frozen run completed without failures or retuning. Test 12-week spread RMSE: persistence 50.2379 bp, OLS 38.5314 bp; relative improvement 23.30%, paired 95% interval [22.09%,24.51%]. Kalman state RMSEs 0.1901/0.1955, balanced accuracy 0.9867. Both provisional signals passed; incomplete recovery and small finite-sample reversals are retained in the note/record. Root 103 is inspected.
 - Limitations: known-parameter Kalman is information-advantaged; state probes are supervised diagnostics. Synthetic bootstrap uncertainty is descriptive, not real-market inference. Later comparisons on root 103 reuse an inspected benchmark and require a new confirmatory root in a later issue if warranted.
 
-## 3. Minimal JEPA
+## 3. Compact temporal JEPA — EXP-002 / Issue #11
 
-- Hypothesis: predictive representation learning improves held-out observation forecasts over the frozen simple baselines.
-- Scope: one minimal JEPA candidate with an observable-input prediction probe; no architecture search or infrastructure expansion.
-- Metrics: the same forecast errors as baselines, variation across predeclared seeds, and representation-collapse diagnostics.
-- Stopping rule: complete a bounded comparison and retain negative results; stop or revise the hypothesis if gains are absent or unstable.
-- Results: pending.
-- Limitations: lower representation loss alone is not evidence of useful prediction, risk estimation, or market understanding.
+- Hypothesis: a supplied two-dimensional bottleneck trained from temporal observations retains useful state/conditional-dynamics information near raw-window linear references; random/PCA controls test whether learning adds value.
+- Scope: exactly one fixed CPU architecture and three seeds 201/202/203, matched initial frozen encoders, two-component PCA, and frozen affine forecast/state evaluation readouts. Hidden states never enter representation training.
+- Metrics: separate state RMSE/R², relative-state discrimination, conditional response fidelity, per-channel/regime forecasting, collapse diagnostics, losses and runtime; each seed plus median/range. [Fixed protocol and first-principles note](exp-002.md) declares all thresholds before fresh root 107.
+- Stopping rule: retain exactly the three fixed runs and controls, validate once on 107 after freeze/validation reporting, record every outcome and stop after PR submission whether compact usefulness or learning-benefit criteria pass or fail. No extra runs/tuning.
+- Results: locked sync/51 tests passed; exactly three 20-epoch CPU runs completed and root 107 was evaluated once after validation. Compact usefulness failed (0/3) due to liquidity-state error (1.61–1.78× raw probe). The separate descriptive random/PCA benefit thresholds passed; median trained conditional RMSE 3.2486 bp vs PCA 5.9814 and random median 12.9868. No collapse flags or failed/nonfinite runs; approximately 4.289 s training / 5.321 s experiment wall time excluding imports. Full losses, metrics, negative findings and costs are retained; root 107 is inspected.
+- Limitations: dimension two is supplied, readout/state supervision is evaluation-only, regularizers do not guarantee noncollapse, three-seed variation is not sampling uncertainty, and simple references may suffice. No real-market, causal or portfolio-risk claim.
 
 ## 4. Evaluation and failure analysis
 
