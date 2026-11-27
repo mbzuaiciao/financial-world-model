@@ -29,6 +29,15 @@ The synthetic simulator and its implementation verification are complete in Issu
 - Results: 21 tests passed; all 18 diagnostic checks passed on the first run. Negative observed spreads: 0.924%, with no positivity gate. Full measured values and environment are in the [verification record](simulator-verification.json).
 - Limitations: implementation sanity checks are not formal inference; stipulated, uncalibrated mechanisms cannot establish real-market behavior or causality. No learning or portfolio risk machinery.
 
+## Educational Explore page — Issue #7
+
+- Hypothesis: visualizing identical initial spread widening with different persistence, and comparing observable histories with explicitly revealed hidden states, illustrates why understanding risk requires more than one observation. This is pedagogical, not a user-study claim.
+- Scope: an interactive Astro page consuming a reproducible educational-only Python export, scenario scaling, and a fixed-CS01 illustration. No simulator, API, parameter, lockfile, or research-data changes.
+- Metrics: exact export regeneration/agreement; root 105 only, five 100-observation histories and two 13-point scenarios; magnitude 0/1/2 and week 0/1/4/12 numerical checks; required tests/build and feasible browser interaction/accessibility checks.
+- Stopping rule: complete and validate the page, report actual results and limitations, open the PR, then stop. No learning implementation.
+- Results: recorded in [Explore verification notes](explore.md) and the PR.
+- Limitations: synthetic, uncalibrated educational illustrations; no empirical learning, portfolio-risk, causal, or formal usability validation. Hidden values are bundled for teaching, not secure behind the reveal control.
+
 ## 2. Statistical baselines
 
 - Hypothesis: simple predictors explain enough dynamics to provide a meaningful bar for representation learning.

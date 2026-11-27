@@ -1,6 +1,6 @@
 # Financial World Model
 
-A minimal research workspace for learning financial market dynamics and reasoning about portfolio risk under uncertainty. **Simulator and education:** the Python package generates reproducible synthetic credit histories and deterministic stress scenarios; the static Astro frontend includes an overview and Learn lesson. No statistical baseline, learned model, interactive Explore page, or portfolio risk engine is implemented.
+A minimal research workspace for learning financial market dynamics and reasoning about portfolio risk under uncertainty. **Simulator and education:** the Python package generates reproducible synthetic credit histories and deterministic stress scenarios; the static Astro frontend includes an overview, Learn lesson, and interactive Explore page backed by a committed educational export. No statistical baseline, learned model, or portfolio risk engine is implemented.
 
 ## Research question
 
@@ -63,6 +63,17 @@ scenarios = deterministic_scenarios()  # fundamental, liquidity; weeks 0..12
 
 The predeclared 500-history dataset recipe is train/validation/test = 350/75/75 with separate roots 101/102/103. Generate each independently on demand; no bulk dataset is committed. T=100 includes week 0, so histories have weeks 0..99. Observable columns are spread (bp), equity-stress proxy, and bid-ask-stress proxy (standardized proxy units). Hidden components are dimensionless fundamental and liquidity stress. Future ordinary models receive only observations. No normalization or windowing is performed.
 
+## Explore the educational data
+
+Open `/explore` after starting the frontend. Compare zero-noise shocks, adjust their common magnitude, inspect a fixed-CS01 P&L illustration, or select one of five noisy histories. Hidden simulator states are concealed by default and may be explicitly revealed as **educational ground truth**, not learner inputs.
+
+```sh
+uv run python scripts/export_explore.py
+uv run python scripts/export_explore.py --check
+```
+
+The committed `frontend/src/data/explore.json` contains only educational root **105**, five histories × 100 observations, plus two deterministic 13-point unit-shock paths from the existing Python simulator. Research roots 101–103 and diagnostic root 104 are never exported. No simulator runs in TypeScript: scenario controls only scale the exported excess spread around its fixed 100 bp intercept. See [Explore provenance and limitations](docs/explore.md) for shapes, units, IDs, defaults, verification, and the illustrative portfolio calculation. No backend, chart library, or new dependency is required.
+
 ## Research roadmap
 
 The [canonical mathematical note](docs/mathematical-foundations.md) specifies the weekly synthetic world and independently checked analytical examples. Run the frontend and open `/learn` for the accessible lesson. This is mathematical exposition, not empirical validation. The simulator below is **implemented**; statistical baselines, learning, and their evaluation remain **planned**. See [proposed milestones](docs/milestones.md) for hypotheses, metrics, stopping rules, and limitations.
@@ -73,10 +84,10 @@ The [canonical mathematical note](docs/mathematical-foundations.md) specifies th
 4. Evaluation: examine evaluation-only hidden-state recovery, stress discrimination, and conditional response fidelity alongside forecast error, robustness, and failure cases. Use frozen training-only preprocessing. Future issues must predeclare exact thresholds, split seeds, and evaluation methods, including any alignment/probe procedures; no experiments are designed here.
 5. Eventually: uncertainty and scenario reasoning for portfolio risk; consider Metis integration only after useful evidence exists.
 
-The substantive **Learn** page is available and linked from the overview. Explore, World Model, and Experiments remain planned, with no placeholder routes or fabricated results. Later work may consume experiment JSON as static data.
+The substantive **Learn** and educational **Explore** pages are linked from the overview. World Model and Experiments remain planned, with no placeholder routes or fabricated learned results.
 
 ## Research limitations and working rules
 
 Synthetic experiments test behavior under assumptions we choose. They do not establish real-market validity, causal identification, trading performance, calibrated risk estimates, or investment advice. No method has been evaluated here. Preserve negative and inconclusive findings and distinguish oracle information from observable inputs.
 
-Follow [AGENTS.md](AGENTS.md). Each research issue records its hypothesis, scope, metrics, stopping rule, results, and limitations. Issue #5 stops at the simulator, deterministic scenarios, and predeclared verification, after tests and review submission. Statistical baselines, JEPA, interactive frontend functionality, portfolio risk machinery, and experiment infrastructure remain outside this scope. No license has been selected; the owner must decide before one is added.
+Follow [AGENTS.md](AGENTS.md). Each research issue records its hypothesis, scope, metrics, stopping rule, results, and limitations. Issue #7 stops at the educational Explore page, reproducible simulator export, tests/build, feasible browser interaction checks, and review submission. Statistical baselines, JEPA, a portfolio risk engine, and experiment infrastructure remain outside this scope. No license has been selected; the owner must decide before one is added.
