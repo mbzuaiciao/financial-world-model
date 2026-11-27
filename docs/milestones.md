@@ -74,6 +74,15 @@ The synthetic simulator and its implementation verification are complete in Issu
 - Results: provisional feasibility passed, spectral radius 0.949544 and conditional recursive/direct ratios 0.998976/0.995602 at h=4/12. Twelve-week relative excess −0.4398%, paired 95% interval [−0.6319%,−0.2360%]. Root 110 inspected. Realized forecasts do not uniformly improve; small nonzero residual correlations and growing latent rollout errors remain.
 - Limitations: no economic-axis identification, Markov proof, noise/generative model, causal interpretation, uncertainty calibration or real-market validity. All earlier records remain unchanged.
 
+## EXP-005 sample efficiency — Issue #19
+
+- Hypothesis: subset-trained RRR and affine dynamics retain full-data state/conditional accuracy at N=20; a separate hypothesis compares sample efficiency against raw OLS.
+- Scope: exactly roots 112/113/114 × nested 5/20/50/350 histories, independent subset-only preprocessing/fits/probes, single common test 115; [protocol and actual learning curves](exp-005.md).
+- Metrics: state recovery/discrimination, spectrum/timescales, conditional and realized forecast errors, N20 retention relative to same-root N350, paired conditional comparison versus raw OLS and root116 test-history bootstrap.
+- Stopping rule: commit code/protocol, persist all validation before fresh test, retain all 12 outcomes and stop after required validation/documentation and focused PR, regardless of result.
+- Results: all fits completed; N20 retention failed (0/3). Separate N20 median h12 conditional reduction versus raw OLS was 18.97%, paired 95% interval [15.67%,22.17%], but one root slightly favored raw OLS. N50 passed 2/3 descriptive retention gates; stable near-stipulated spectra did not ensure N20 accuracy. Root115 inspected; nonmonotonic outcomes retained.
+- Limitations: favorable stationary synthetic distribution; three roots and dependent nested budgets are not real-market data requirements, training-population intervals, causal isolation or general superiority. No probabilistic calibration/Markov/economic-axis claims.
+
 ## 4. Evaluation and failure analysis
 
 - Hypothesis: any observed benefit persists across held-out histories and predeclared stress scenarios.
