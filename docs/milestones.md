@@ -56,6 +56,15 @@ The synthetic simulator and its implementation verification are complete in Issu
 - Results: locked sync/51 tests passed; exactly three 20-epoch CPU runs completed and root 107 was evaluated once after validation. Compact usefulness failed (0/3) due to liquidity-state error (1.61–1.78× raw probe). The separate descriptive random/PCA benefit thresholds passed; median trained conditional RMSE 3.2486 bp vs PCA 5.9814 and random median 12.9868. No collapse flags or failed/nonfinite runs; approximately 4.289 s training / 5.321 s experiment wall time excluding imports. Full losses, metrics, negative findings and costs are retained; root 107 is inspected.
 - Limitations: dimension two is supplied, readout/state supervision is evaluation-only, regularizers do not guarantee noncollapse, three-seed variation is not sampling uncertainty, and simple references may suffice. No real-market, causal or portfolio-risk claim.
 
+## EXP-003 predictive compression control — Issue #13
+
+- Hypothesis: the liquidity deficit of EXP-002 is not necessary for a rank-two four-week predictive representation in this stipulated world.
+- Scope: exactly two closed-form NumPy RRR fits, fixed one/four-week targets, frozen existing JEPA checkpoints without retraining, refitted raw/PCA references and evaluation-only probes. [Derivation and fixed protocol](exp-003.md).
+- Metrics: separate state/discrimination/conditional-dynamics/forecast scores, original usefulness thresholds, primary four-week liquidity reduction ≥20% versus median frozen JEPA, paired whole-history 95% interval (2000 draws, root 109); secondary horizon contrast is descriptive.
+- Stopping rule: commit protocol first, report validation 102, evaluate fresh 108 once, retain all outcomes and stop after PR submission regardless of result.
+- Results: pending the prescribed single run; roots 103/107 excluded.
+- Limitations: success would establish predictive compression feasibility here, not isolate a JEPA loss/architecture/optimization effect or establish real-market validity; failure would not prove an inherent tradeoff.
+
 ## 4. Evaluation and failure analysis
 
 - Hypothesis: any observed benefit persists across held-out histories and predeclared stress scenarios.
