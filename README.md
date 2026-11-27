@@ -98,7 +98,7 @@ uv run pytest
 uv run python scripts/run_jepa.py
 ```
 
-Fresh test root **107** is held until validation is reported; inspected root 103 is not generated/scored by EXP-002. The runner retains progress/failure and refuses existing results/artifacts, preventing silent additional runs. `docs/exp-002-results.json` records every fixed seed/control, collapse diagnostic, loss/cost, median/range, and decision. Tiny NPZ checkpoints retain matched initial/final encoders, not bulk data. PyTorch is the only added direct dependency. Stop whether the hypothesis passes or fails; no search or test-driven tuning.
+Fresh test root **107** is held until validation is reported; inspected root 103 is not generated/scored by EXP-002. The runner retains progress/failure and refuses existing results/artifacts, preventing silent additional runs. `docs/exp-002-results.json` records every fixed seed/control, collapse diagnostic, loss/cost, median/range, and decision. Tiny NPZ checkpoints retain matched initial/final encoders, not bulk data. PyTorch is the only added direct dependency. The fixed run completed: compact usefulness **failed (0/3 seeds)** due to liquidity-state error, while the separate descriptive learning-benefit thresholds against random/PCA passed. Median trained 12-week conditional RMSE was 3.2486 bp versus PCA 5.9814 and matched-random median 12.9868; this does not override the failed primary signal or establish a need for JEPA. Root **107 is now inspected**. No search, extra runs or test-driven tuning occurred.
 
 ## Research roadmap
 
