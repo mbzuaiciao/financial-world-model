@@ -44,7 +44,7 @@ The synthetic simulator and its implementation verification are complete in Issu
 - Scope: persistence, per-horizon affine OLS, and a known-parameter Kalman filter; separate supervised evaluation-only state probes. No JEPA or fitted Kalman/EM.
 - Metrics: state RMSE/R², relative-state balanced accuracy on abs(f−l)>=0.5, conditional spread-response RMSE, and per-channel/per-regime forecast MAE/RMSE. [Exact protocol and equations](exp-001.md) fix windows, splits, thresholds, and whole-history bootstrap before test evaluation.
 - Stopping rule: retain all outcomes under the predeclared >=5% primary improvement and Kalman state/accuracy thresholds; report, mark test root 103 inspected, open the PR, then stop without retuning.
-- Results: pre-experiment 40 tests passed; fixed-run results are recorded in the EXP-001 note and machine-readable record after execution.
+- Results: 40 tests passed; the single frozen run completed without failures or retuning. Test 12-week spread RMSE: persistence 50.2379 bp, OLS 38.5314 bp; relative improvement 23.30%, paired 95% interval [22.09%,24.51%]. Kalman state RMSEs 0.1901/0.1955, balanced accuracy 0.9867. Both provisional signals passed; incomplete recovery and small finite-sample reversals are retained in the note/record. Root 103 is inspected.
 - Limitations: known-parameter Kalman is information-advantaged; state probes are supervised diagnostics. Synthetic bootstrap uncertainty is descriptive, not real-market inference. Later comparisons on root 103 reuse an inspected benchmark and require a new confirmatory root in a later issue if warranted.
 
 ## 3. Minimal JEPA

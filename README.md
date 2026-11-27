@@ -85,7 +85,7 @@ uv run pytest
 uv run python scripts/run_baselines.py
 ```
 
-The runner records validation before test and refuses to overwrite `docs/exp-001-results.json`. Once EXP-001 evaluates root 103, later use is a reused benchmark, not a fresh blind test. No tuning is permitted against its results. Statistical usefulness thresholds are provisional outcomes; negative results must be retained. No new runtime dependencies are needed.
+The runner records validation before test and refuses to overwrite `docs/exp-001-results.json`. Once EXP-001 evaluates root 103, later use is a reused benchmark, not a fresh blind test. No tuning is permitted against its results. Statistical usefulness thresholds are provisional outcomes; negative results must be retained. No new runtime dependencies are needed. The recorded test run reduced 12-week spread RMSE from 50.2379 to 38.5314 bp (23.30%; paired 95% interval [22.09%, 24.51%]). Kalman state RMSEs were 0.1901/0.1955 with balanced accuracy 0.9867 on the prescribed subset. Both provisional signals passed; incomplete recovery and finite-sample method reversals remain documented in the note. Root 103 is now **inspected**.
 
 ## Research roadmap
 
@@ -101,6 +101,6 @@ The substantive **Learn** and educational **Explore** pages are linked from the 
 
 ## Research limitations and working rules
 
-Synthetic experiments test behavior under assumptions we choose. They do not establish real-market validity, causal identification, trading performance, calibrated risk estimates, or investment advice. No method has been evaluated here. Preserve negative and inconclusive findings and distinguish oracle information from observable inputs.
+Synthetic experiments test behavior under assumptions we choose. They do not establish real-market validity, causal identification, trading performance, calibrated risk estimates, or investment advice. EXP-001 evaluates only synthetic statistical references; it provides no real-market validation. Preserve negative and inconclusive findings and distinguish oracle information from observable inputs.
 
 Follow [AGENTS.md](AGENTS.md). Each research issue records its hypothesis, scope, metrics, stopping rule, results, and limitations. Issue #9 stops at the fixed EXP-001 comparison and mathematical/results note after validation and review submission. JEPA, fitted Kalman/EM, smoothing, new frontend functionality, a portfolio risk engine, and generalized experiment infrastructure remain outside this scope. No license has been selected; the owner must decide before one is added.
