@@ -7,7 +7,7 @@ const milestones = [
 ];
 const sections = [
   { name: 'Learn', text: 'Read the mathematical foundations: states, stress, observations, and portfolio implications.' },
-  { name: 'Explore', text: 'Inspect synthetic observations and contrasting stress scenarios.' },
+  { name: 'Explore', text: 'Compare isolated shocks and inspect five educational synthetic histories.' },
   { name: 'World Model', text: 'Understand candidate representations and their predictions.' },
   { name: 'Experiments', text: 'Read reproducible comparisons, including negative results.' },
 ];
@@ -89,6 +89,7 @@ const sections = [
       <span class="brand">Financial World Model</span>
       <nav aria-label="Main navigation">
         <a href="/learn">Learn</a>
+        <a href="/explore">Explore</a>
         <a href="#question">The question</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#principles">Principles</a>
@@ -104,7 +105,7 @@ const sections = [
         </div>
         <aside class="status" aria-label="Project status">
           <strong>Workspace initialized</strong>
-          <p>The Python simulator, mathematical foundations, and static Learn lesson are available. Learning and experiments remain planned. No learned-model results yet.</p>
+          <p>The Python simulator, Learn lesson, and interactive Explore page are available. Learning and experiments remain planned. No learned-model results yet.</p>
         </aside>
         <section id="question" class="question" aria-labelledby="question-title">
           <div><span class="eyebrow">01 / The question</span><h2 id="question-title">Two kinds of stress.<br />One observable history.</h2></div>
@@ -124,9 +125,9 @@ const sections = [
       <section class="future" aria-labelledby="future-title">
         <div class="wrap">
           <span class="eyebrow">03 / Research workspace</span>
-          <div class="section-heading"><h2 id="future-title">A place to follow the work.</h2><span class="planned">Learn available</span></div>
-          <p>Start with the Learn lesson. Explore, World Model, and Experiments remain planned.</p>
-          <div class="future-grid">{sections.map((item) => <div><h3>{item.name === 'Learn' ? <a href="/learn">Learn</a> : item.name}</h3><p>{item.text}</p></div>)}</div>
+          <div class="section-heading"><h2 id="future-title">A place to follow the work.</h2><span class="planned">Learn &amp; Explore available</span></div>
+          <p>Learn the foundations, then explore educational histories. World Model and Experiments remain planned.</p>
+          <div class="future-grid">{sections.map((item) => <div><h3>{item.name === 'Learn' ? <a href="/learn">Learn</a> : item.name === 'Explore' ? <a href="/explore">Explore</a> : item.name}</h3><p>{item.text}</p></div>)}</div>
         </div>
       </section>
       <section id="principles" class="wrap limits" aria-labelledby="principles-title">

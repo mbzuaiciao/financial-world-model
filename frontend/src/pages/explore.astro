@@ -1,0 +1,137 @@
+---
+const horizons = Array.from({ length: 13 }, (_, week) => week);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explore reproducible synthetic credit histories and compare fundamental and liquidity stress. Educational illustrations from the Python simulator, not market forecasts." />
+    <title>Explore — Follow the stress · Financial World Model</title>
+    <style>
+      :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1d302d; background: #fafbf8; line-height: 1.65; }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body { margin: 0; }
+      a { color: #225e52; text-underline-offset: .25em; }
+      a:hover { text-decoration-thickness: 2px; }
+      :focus-visible { outline: 3px solid #225e52; outline-offset: 5px; }
+      .skip { position: absolute; left: 1rem; top: -5rem; background: white; padding: .7rem 1rem; z-index: 2; }
+      .skip:focus { top: 1rem; }
+      .wrap { width: min(1120px, calc(100% - 4rem)); margin-inline: auto; }
+      header { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.5rem; border-bottom: 1px solid #d7dfd9; }
+      .brand { font-weight: 650; letter-spacing: -.03em; text-decoration: none; color: #1d302d; }
+      nav { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: .9rem; }
+      .hero { padding-block: 4.5rem 3rem; max-width: 820px; }
+      .eyebrow { font-size: .75rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: #42665c; }
+      h1 { font-size: clamp(2.8rem, 6vw, 4.8rem); line-height: 1.08; letter-spacing: -.055em; font-weight: 550; margin: 1.3rem 0 1.7rem; }
+      h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); line-height: 1.15; letter-spacing: -.04em; font-weight: 550; margin: .8rem 0 1.5rem; }
+      h3 { font-weight: 600; font-size: 1.1rem; letter-spacing: -.02em; margin: 0 0 .6rem; }
+      p { max-width: 75ch; }
+      .intro { font-size: 1.2rem; color: #4c5c56; }
+      .note { padding: 1.25rem 1.5rem; background: #edf2ec; border: 1px solid #d7dfd9; border-radius: 1rem; }
+      .note p { margin: .3rem 0; }
+      .jump { margin-block: 1.7rem 3rem; }
+      section { padding-block: 3.5rem; border-top: 1px solid #d7dfd9; scroll-margin-top: 1.5rem; }
+      .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1.5rem 3rem; margin-block: 2rem; }
+      .control { display: grid; gap: .6rem; min-width: 0; }
+      label { font-size: .95rem; font-weight: 600; }
+      input, select, button { font: inherit; accent-color: #225e52; }
+      input[type=range] { width: min(360px, 100%); min-width: 240px; margin: .8rem 0; cursor: pointer; }
+      select, button { border: 1px solid #a8b9af; border-radius: .65rem; background: #fafbf8; color: #1d302d; padding: .65rem .9rem; min-height: 44px; }
+      button { cursor: pointer; }
+      button:hover { background: #edf2ec; }
+      output { font-variant-numeric: tabular-nums; font-weight: 500; color: #426052; margin-left: .5rem; }
+      .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      .two > * { min-width: 0; }
+      .card { border: 1px solid #d7dfd9; border-radius: 1rem; padding: 1.5rem; }
+      .card .value { font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -.035em; font-variant-numeric: tabular-nums; margin: .5rem 0; line-height: 1.3; }
+      .card p { margin: .4rem 0; }
+      .small { font-size: .9rem; color: #4c5c56; }
+      .fundamental { color: #225e52; }
+      .liquidity { color: #8c482d; }
+      .key { display: inline-block; width: 1.5rem; border-top: 3px solid currentColor; vertical-align: middle; margin-right: .4rem; }
+      .liquidity .key { border-top-style: dashed; }
+      .plot { margin-block: 2rem; min-width: 0; }
+      .plot svg { display: block; width: 100%; height: 240px; overflow: hidden; }
+      .legend { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .9rem; }
+      details { border-top: 1px solid #cbd6cf; padding-block: 1.2rem; }
+      summary { cursor: pointer; font-weight: 600; }
+      table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; margin-top: 1rem; }
+      caption { text-align: left; font-weight: 600; padding-block: .5rem; }
+      th, td { text-align: right; padding: .7rem .3rem; border-bottom: 1px solid #d7dfd9; }
+      th:first-child { text-align: left; }
+      thead th { font-size: .8rem; font-weight: 600; color: #426052; }
+      .reveal { display: flex; align-items: flex-start; gap: .8rem; padding: 1.25rem; background: #edf2ec; border-radius: .8rem; }
+      .reveal input { width: 1.2rem; height: 1.2rem; margin-top: .2rem; flex-shrink: 0; }
+      #ground-truth { margin-top: 2rem; }
+      #ground-truth .note { border-left: 3px solid #42665c; }
+      code { overflow-wrap: anywhere; }
+      footer { border-top: 1px solid #d7dfd9; padding-block: 2rem; font-size: .85rem; color: #4c5c56; }
+      @media (max-width: 700px) {
+        .wrap { width: calc(100% - 2.5rem); }
+        header { align-items: flex-start; flex-direction: column; gap: .8rem; }
+        .hero { padding-block: 3rem 2rem; }
+        section { padding-block: 2.5rem; }
+        .two { grid-template-columns: 1fr; gap: 1rem; }
+        .controls { gap: 1.3rem; align-items: stretch; flex-direction: column; }
+        .card, .note { padding: 1.1rem; }
+        .plot { margin-block: 1.5rem; }
+        th, td { padding-inline: .15rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap"><a class="brand" href="/">Financial World Model</a><nav aria-label="Main navigation"><a href="/">Overview</a><a href="/learn">Learn</a><a href="/explore" aria-current="page">Explore</a></nav></header>
+    <main id="main" class="wrap">
+      <div class="hero"><span class="eyebrow">Explore / A specified synthetic world</span><h1>Follow the stress.<br />See what persists.</h1><p class="intro">Two shocks can start with the same spread widening and leave very different paths. Compare those paths, then look at what noisy observations reveal—and what they leave hidden.</p></div>
+      <aside class="note"><strong>Educational data, separate from research.</strong><p>Five fixed histories from Python simulator root 105. No actual market data, training/test histories, fitted models, or probabilistic forecasts. <a href="#provenance">See the provenance</a>.</p></aside>
+      <nav class="jump" aria-label="Explore sections"><a href="#scenarios">Compare isolated shocks</a><a href="#histories">Inspect noisy histories</a></nav>
+      <noscript><p class="note">Enable JavaScript to use the charts and controls. The <a href="/learn">Learn lesson</a> includes static mathematical examples.</p></noscript>
+      <div id="explore-app" hidden>
+        <section id="scenarios" aria-labelledby="scenarios-title">
+          <span class="eyebrow">01 / Isolate a mechanism</span><h2 id="scenarios-title">The same start. A different unwinding.</h2>
+          <p>Both scenarios displace one hidden component by the same number of state units. These are <strong>zero-noise conditional mean paths</strong>, scaled from Python's exported unit shocks. They are not sampled outcomes or probabilistic forecasts.</p>
+          <div class="controls">
+            <div class="control"><label for="magnitude">Common shock magnitude <output id="magnitude-value" for="magnitude">1.0 state units</output></label><input id="magnitude" type="range" min="0" max="2" step="0.1" value="1" aria-describedby="magnitude-help" /><span id="magnitude-help" class="small">0–2 state units · applied equally to either mechanism.</span></div>
+            <div class="control"><label for="horizon">Inspect a horizon</label><select id="horizon">{horizons.map(week => <option value={week} selected={week === 4}>Week {week}</option>)}</select></div>
+            <button id="reset" type="button">Reset exploration</button>
+          </div>
+          <p id="scenario-summary" role="status" aria-live="polite" class="small"></p>
+          <div class="plot"><h3>Credit spread · bp</h3><div class="legend"><span class="fundamental"><span class="key" aria-hidden="true"></span>Fundamental stress</span><span class="liquidity"><span class="key" aria-hidden="true"></span>Liquidity stress</span></div><svg id="scenario-chart" role="img" aria-labelledby="scenario-chart-title scenario-chart-desc"></svg><p class="small">Common vertical scale: 100–160 bp. The 100 bp intercept stays fixed. The vertical marker shows the selected horizon.</p></div>
+          <div class="two">
+            <div class="card"><h3 class="fundamental"><span class="key" aria-hidden="true"></span>Fundamental shock</h3><p id="fundamental-spread" class="small"></p><p id="fundamental-pnl" class="value"></p><p class="small">Cumulative mean P&amp;L at the selected horizon.</p></div>
+            <div class="card"><h3 class="liquidity"><span class="key" aria-hidden="true"></span>Liquidity shock</h3><p id="liquidity-spread" class="small"></p><p id="liquidity-pnl" class="value"></p><p class="small">Cumulative mean P&amp;L at the selected horizon.</p></div>
+          </div>
+          <h3 style="margin-top:2rem">A fixed exposure, not a portfolio engine.</h3>
+          <p>For illustrative duration-hedged long credit, <strong>CS01 = $50,000 per bp</strong> means positive dollar loss per bp widening. Cumulative P&amp;L versus the pre-shock baseline is <strong>−$50,000 × (spread − 100)</strong>. The initial P&amp;L is <strong id="initial-pnl"></strong> in both scenarios.</p>
+          <p>A less negative cumulative value is a recovery of the initial loss, not positive cumulative profit. Incremental P&amp;L is the change between two cumulative values. We omit carry, default, convexity, hedge basis, and subsequent random shocks; this is not calibrated risk analysis or investment advice.</p>
+          <details><summary>All 13 weeks: spread values</summary><table id="scenario-spreads"><caption>Zero-noise mean spreads · bp</caption><thead><tr><th scope="col">Week</th><th scope="col">Fundamental</th><th scope="col">Liquidity</th></tr></thead><tbody></tbody></table></details>
+          <details><summary>All 13 weeks: cumulative P&amp;L</summary><table id="scenario-pnl"><caption>Cumulative mean P&amp;L versus baseline · dollars</caption><thead><tr><th scope="col">Week</th><th scope="col">Fundamental</th><th scope="col">Liquidity</th></tr></thead><tbody></tbody></table><p class="small">Calculated from full-precision spreads before rounding to cents. These values are levels, not weekly increments.</p></details>
+          <details><summary>What changes when I move the slider?</summary><p>Only the displacement magnitude changes. For each exported unit path, the displayed spread is 100 + magnitude × (unit spread − 100). Zero magnitude gives a flat 100 bp path and zero P&amp;L; magnitude 2 doubles the excess spread, not the 100 bp intercept. No state transitions or random draws run in the browser.</p></details>
+        </section>
+        <section id="histories" aria-labelledby="histories-title">
+          <span class="eyebrow">02 / Look through the noise</span><h2 id="histories-title">What could an observer actually see?</h2>
+          <p>These stationary synthetic histories include fresh process innovations and measurement noise. They are different from the isolated-shock mean paths above. Each has 100 observations: weeks 0–99.</p>
+          <div class="controls"><div class="control"><label for="history">Select an educational history</label><select id="history">{Array.from({length:5}, (_, i) => <option value={i}>History {i + 1} · root 105</option>)}</select></div></div>
+          <p id="history-summary" role="status" aria-live="polite" class="small"></p>
+          <div class="plot"><h3>Credit spread · bp</h3><svg id="spread-chart" role="img" aria-labelledby="spread-chart-title spread-chart-desc"></svg></div>
+          <div class="two"><div class="plot"><h3>Equity stress proxy · proxy units</h3><svg id="equity-chart" role="img" aria-labelledby="equity-chart-title equity-chart-desc"></svg></div><div class="plot"><h3>Bid-ask stress proxy · proxy units</h3><svg id="bid-ask-chart" role="img" aria-labelledby="bid-ask-chart-title bid-ask-chart-desc"></svg></div></div>
+          <p class="small">Panels have separate, labeled vertical axes that adapt to each history; compare tick values, not apparent heights. Proxies are standardized synthetic indicators, not returns or quoted bid-ask spreads. Gaussian spreads can be negative and are not clipped.</p>
+          <details><summary>Observable values: all 100 weeks</summary><table id="history-table"><caption>Only these observations are available to ordinary learners</caption><thead><tr><th scope="col">Week</th><th scope="col">Spread<br />bp</th><th scope="col">Equity<br />proxy units</th><th scope="col">Bid-ask<br />proxy units</th></tr></thead><tbody></tbody></table></details>
+          <div class="reveal"><input id="reveal" type="checkbox" aria-controls="ground-truth" aria-describedby="reveal-help" /><div><label for="reveal">Reveal the simulator's hidden states</label><p id="reveal-help" class="small" style="margin:.3rem 0 0">Educational ground truth only. Ordinary learners do not receive these states. Revealing them does not estimate or discover a mechanism.</p></div></div>
+          <div id="ground-truth" hidden>
+            <aside class="note"><strong>Revealed educational ground truth · not model inputs.</strong><p>These are the Python simulator's fundamental and liquidity states for this educational history. Research hidden states remain reserved for evaluation or explicitly labeled oracle references.</p></aside>
+            <div class="plot"><h3>Hidden stress · dimensionless state units</h3><div class="legend"><span class="fundamental"><span class="key" aria-hidden="true"></span>Fundamental stress</span><span class="liquidity"><span class="key" aria-hidden="true"></span>Liquidity stress</span></div><svg id="states-chart" role="img" aria-labelledby="states-chart-title states-chart-desc"></svg></div>
+            <p id="states-summary" class="small"></p>
+            <details><summary>Revealed hidden values: all 100 weeks</summary><table id="states-table"><caption>Educational ground truth · state units</caption><thead><tr><th scope="col">Week</th><th scope="col">Fundamental</th><th scope="col">Liquidity</th></tr></thead><tbody></tbody></table></details>
+          </div>
+        </section>
+      </div>
+      <section id="provenance" aria-labelledby="provenance-title"><span class="eyebrow">03 / Know what you are looking at</span><h2 id="provenance-title">Specified. Reproducible. Limited.</h2><p>The Python simulator is the source of every path. Educational root <strong>105</strong> uses five independent spawned histories. Research roots 101/102/103 and diagnostic root 104 are never exported here. The two deterministic scenarios use no random seed.</p><p>Regenerate with <code>uv run python scripts/export_explore.py</code>; verify with <code>uv run python scripts/export_explore.py --check</code>. The committed JSON records history IDs, shapes, column names, units, scenario order, and Python/NumPy versions. Hidden values are bundled for teaching; the toggle hides their display, not access to the file.</p><p>No statistical baseline, Kalman filter, JEPA, or probabilistic learner is implemented. The mechanisms and noise are stipulated, not discovered or calibrated. Scenario shocks are not evidence of causal effects in real markets. This page illustrates a pedagogical hypothesis; no usability study has been conducted.</p><p><a href="/learn">Return to the mathematical foundations</a> to follow the assumptions and derivation.</p></section>
+    </main>
+    <footer class="wrap">Financial World Model · Synthetic first. Evidence before complexity.</footer>
+    <script src="../scripts/explore.ts"></script>
+  </body>
+</html>
