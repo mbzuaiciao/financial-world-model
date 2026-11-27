@@ -1,6 +1,6 @@
 # Proposed research milestones
 
-Modeling milestones remain proposals, not implemented capabilities or measured results. Issue #3 adds a mathematical specification and static educational lesson only. Turn each milestone into a bounded research issue before implementation. Predeclare exact configurations, split seeds, metrics, evaluation methods (including alignment/probes), and decision thresholds in that issue; the qualitative stopping rules here do not substitute for those choices. Record results and limitations even when the hypothesis fails.
+The synthetic simulator and its implementation verification are complete in Issue #5; learning milestones remain proposals. Issue #3 added the mathematical specification and static educational lesson. Turn each milestone into a bounded research issue before implementation. Predeclare exact configurations, split seeds, metrics, evaluation methods (including alignment/probes), and decision thresholds in that issue; the qualitative stopping rules here do not substitute for those choices. Record results and limitations even when the hypothesis fails.
 
 ## 0. Workspace initialization — Issue #1
 
@@ -20,14 +20,14 @@ Modeling milestones remain proposals, not implemented capabilities or measured r
 - Results: analytical examples establish the hypothesis within the specified model; software validation outcomes are recorded in the PR. No empirical results.
 - Limitations: illustrative provisional parameters, Gaussian levels that can become negative, no real-market validity or causal claim.
 
-## 1. Synthetic credit market
+## 1. Synthetic credit market — Issue #5
 
-- Hypothesis: a controlled observation process can express persistent fundamental stress and transient liquidity stress with distinguishable temporal behavior.
-- Scope: the smallest simulator needed to test this hypothesis; document assumptions and observables separately from hidden states.
-- Metrics: reproducibility under fixed seeds, stress persistence/decay summaries, and observation sanity checks.
-- Stopping rule: predeclared checks pass for independent train/validation/test histories, or report why the construction is unsuitable. Do not expand realism without evidence.
-- Results: pending.
-- Limitations: chosen mechanisms cannot establish how real credit markets behave.
+- Hypothesis: the simulator reproduces the stipulated stationary linear Gaussian dynamics and distinct conditional responses to equal fundamental and liquidity shocks.
+- Scope: fixed-parameter NumPy generator, separate observable/evaluation-only arrays, independent spawned streams, and zero-noise scenarios; see [usage and predeclared verification](simulator.md).
+- Metrics: deterministic/reproducibility tests and the fixed diagnostic thresholds in Issue #5, using only root 104 (2,000 histories × 100 observations). Future split roots 101/102/103 receive structural/reproducibility checks only.
+- Stopping rule: report every check, investigate implementation errors without changing seeds, parameters, or thresholds, and open the PR. No follow-on implementation.
+- Results: 21 tests passed; all 18 diagnostic checks passed on the first run. Negative observed spreads: 0.924%, with no positivity gate. Full measured values and environment are in the [verification record](simulator-verification.json).
+- Limitations: implementation sanity checks are not formal inference; stipulated, uncalibrated mechanisms cannot establish real-market behavior or causality. No learning or portfolio risk machinery.
 
 ## 2. Statistical baselines
 
