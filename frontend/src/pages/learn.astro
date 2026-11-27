@@ -82,7 +82,7 @@ const paths = [
         <h1>The same widening.<br />A different story.</h1>
         <p class="intro">A credit spread rises by 30 basis points. Is something lasting getting worse—or is trading temporarily harder? The number alone does not tell us.</p>
       </div>
-      <aside class="note" aria-label="Illustration status"><strong>A specified world, not a measured market.</strong><p>This lesson derives a small weekly model and its mean paths. Every parameter is illustrative and provisional. The Python simulator and EXP-001 statistical references are implemented; JEPA remains planned.</p></aside>
+      <aside class="note" aria-label="Illustration status"><strong>A specified world, not a measured market.</strong><p>This lesson derives a small weekly model and its mean paths. Every parameter is illustrative and provisional. The Python simulator and EXP-001 statistical references are implemented; EXP-002 adds a bounded JEPA-style candidate.</p></aside>
       <nav class="contents" aria-label="Lesson contents">
         <a href="#intuition">Intuition</a><a href="#state">State</a><a href="#observations">Observations</a><a href="#paths">Paths</a><a href="#ambiguity">Ambiguity</a><a href="#portfolio">Portfolio</a><a href="#learning">Learning</a>
       </nav>
@@ -150,7 +150,7 @@ det(O_s) = −405; rank(O_s) = 2.</pre>
           <dt>Specified simulator · implemented in Python</dt><dd>The state and observation rules are known by construction. They are implemented in Python; this lesson remains a static illustration.</dd>
           <dt>Kalman filter with known parameters · implemented in Python</dt><dd>A structural-information reference given A, H, Q, R, c and the initial distribution. It uses noisy observations, not hidden-state inputs, and would estimate a state distribution under the assumed model. A hidden-state oracle is a separate labeled reference.</dd>
           <dt>Fitted statistical baselines · implemented in Python</dt><dd>Estimate allowed parameters from training histories. Their information differs from the known-parameter reference and must be disclosed.</dd>
-          <dt>JEPA · candidate, not implemented</dt><dd>A Joint Embedding Predictive Architecture would learn predictive representations from observable histories. Low latent loss alone does not establish useful or interpretable dynamics.</dd>
+          <dt>JEPA · EXP-002 candidate in Python</dt><dd>A Joint Embedding Predictive Architecture would learn predictive representations from observable histories. Low latent loss alone does not establish useful or interpretable dynamics.</dd>
         </dl>
         <p>Future evaluation should examine evaluation-only hidden-state recovery, stress discrimination, and conditional response fidelity, alongside forecast error. Neither forecasting superiority nor low latent loss alone establishes mechanism understanding.</p>
         <p>Future issues must predeclare exact thresholds, split seeds, and evaluation methods, including any alignment or probe. Use independent histories and training-only preprocessing; reserve hidden states for evaluation except explicitly labeled oracles. No experiments are designed or executed in this lesson.</p>
