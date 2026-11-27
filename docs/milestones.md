@@ -56,6 +56,15 @@ The synthetic simulator and its implementation verification are complete in Issu
 - Results: locked sync/51 tests passed; exactly three 20-epoch CPU runs completed and root 107 was evaluated once after validation. Compact usefulness failed (0/3) due to liquidity-state error (1.61–1.78× raw probe). The separate descriptive random/PCA benefit thresholds passed; median trained conditional RMSE 3.2486 bp vs PCA 5.9814 and random median 12.9868. No collapse flags or failed/nonfinite runs; approximately 4.289 s training / 5.321 s experiment wall time excluding imports. Full losses, metrics, negative findings and costs are retained; root 107 is inspected.
 - Limitations: dimension two is supplied, readout/state supervision is evaluation-only, regularizers do not guarantee noncollapse, three-seed variation is not sampling uncertainty, and simple references may suffice. No real-market, causal or portfolio-risk claim.
 
+## EXP-003 predictive compression control — Issue #13
+
+- Hypothesis: the liquidity deficit of EXP-002 is not necessary for a rank-two four-week predictive representation in this stipulated world.
+- Scope: exactly two closed-form NumPy RRR fits, fixed one/four-week targets, frozen existing JEPA checkpoints without retraining, refitted raw/PCA references and evaluation-only probes. [Derivation and fixed protocol](exp-003.md).
+- Metrics: separate state/discrimination/conditional-dynamics/forecast scores, original usefulness thresholds, primary four-week liquidity reduction ≥20% versus median frozen JEPA, paired whole-history 95% interval (2000 draws, root 109); secondary horizon contrast is descriptive.
+- Stopping rule: commit protocol first, report validation 102, evaluate fresh 108 once, retain all outcomes and stop after PR submission regardless of result.
+- Results: locked sync/59 tests passed; exactly two RRR fits and the single fresh-test evaluation completed without failures. Primary signal passed: four-week liquidity RMSE 0.200396 vs median frozen JEPA 0.330160, reduction 39.30%, paired 95% interval [37.58%,41.48%]. Both RRRs passed usefulness; one-week did not improve liquidity and raw state probes remained slightly better. Frozen JEPA retained its liquidity deficit (3/3). About 0.025 s RRR fitting / 1.012 s experiment excluding imports, zero neural training. Root 108 inspected; 103/107 excluded.
+- Limitations: success would establish predictive compression feasibility here, not isolate a JEPA loss/architecture/optimization effect or establish real-market validity; failure would not prove an inherent tradeoff.
+
 ## 4. Evaluation and failure analysis
 
 - Hypothesis: any observed benefit persists across held-out histories and predeclared stress scenarios.
