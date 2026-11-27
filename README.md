@@ -2,6 +2,8 @@
 
 A minimal research workspace for learning financial market dynamics and reasoning about portfolio risk under uncertainty. **Simulator and education:** the Python package generates reproducible synthetic credit histories and deterministic stress scenarios; the static Astro frontend includes an overview, Learn lesson, and interactive Explore page backed by a committed educational export. Persistence, fitted affine OLS, and known-parameter Kalman filtering are implemented for EXP-001. EXP-002 adds one fixed two-dimensional temporal JEPA-style candidate with matched random and PCA controls. No portfolio risk engine is implemented.
 
+**Start here for the scientific findings:** [Research synthesis — EXP-001 through EXP-003](docs/research-synthesis.md). It connects the evidence, negative results, mathematical deductions and unresolved questions without replacing the original experiment records.
+
 ## Research question
 
 Can representations of market history distinguish persistent fundamental stress from transient liquidity stress and capture their conditional dynamics? Forecast error against simple baselines is complementary evidence; forecasting superiority or low latent loss alone does not establish mechanism understanding.
