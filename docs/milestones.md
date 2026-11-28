@@ -1,6 +1,6 @@
 # Proposed research milestones
 
-**Phase I is concluded:** EXP-001–007 and the original fixed linear Gaussian world are summarized in the [consolidated scientific synthesis](research-synthesis.md). The sections below preserve the bounded experiment records and distinguish completed work from remaining proposals. Issues #27/#29/#31/#33/#35/#38 separately authorized the bounded EXP-008/009/010/011/012/013 experiments below; any additional work needs its own question, evidence, evaluation design and stopping rule.
+**Phase I and Phase II are concluded.** The [research synthesis](research-synthesis.md) preserves the original Phase I account and appends [Phase II findings — EXP-008–013](research-synthesis.md#phase-ii-research-synthesis--exp-008-through-exp-013). The bounded experiment sections and earlier proposal/verification language below remain historical records. Issue #40 closes Phase II through documentation only; no experimental authorization is active. The project and unresolved scientific questions remain open, including the separately deferred Issue #37. Any future research requires explicit authorization and its own question, evidence, evaluation design and stopping rule.
 
 ## 0. Workspace initialization — Issue #1
 
@@ -161,13 +161,22 @@ Possible Phase II directions are richer synthetic economic interactions (preferr
 - Results: practical gate failed. Weighted/A-only h12 ratio 1.537966 in A exceeded 1.05; B weighted/equal 1.074130 missed .95, while B weighted/A and both C criteria passed. Equal-world B/C h12 reduction 7.5498%, independent-world whole-history 95% interval [5.2193%, 9.8886%], excludes zero but cannot rescue the failures. All forecasts/covariances valid, zero numerical failures, three fits only; roots 148/149/150 inspected. Matching label-assisted candidates remained stronger; B/C weight ambiguity and nonuniform entropy/error associations retained.
 - Limitations: closed candidate set includes trained examples of every test world; unequal classes/training distributions, approximate dependent scoring densities and Gaussian closure. No posterior calibration, unseen-law identification, causal discovery, parameter uncertainty or real-market claim.
 
+## Phase II closure — Issue #40
+
+- Question: what did EXP-008–013 establish about interacting/nonlinear dynamics, innovation uncertainty, limited data and structural reliability?
+- Scope: append a synthesis to the existing document, preserve all Phase I text and original records, and update only narrow status documentation/current AGENTS boundary. No experimental work or Issue #37 implementation.
+- Verification: static quantitative/protocol/gate/link cross-checks, byte-for-byte preservation of original records/source/artifacts, focused diff review and `git diff --check`; no dependency installation, tests or frontend checks.
+- Stopping rule: complete static verification, open one focused PR, report the commit and stop regardless of the retained results.
+- Results: Phase II concluded. Coupled-world forecast/alignment and full-budget Gaussian-closure gates passed; quadratic point recursion, limited-data practical closure, stationary mismatch detection and closed-set weighting gates failed. Positive diagnostic/bootstrap contrasts do not rescue those failures. [Evidence and verification details](research-synthesis.md#phase-ii-research-synthesis--exp-008-through-exp-013).
+- Limitations/current status: affine recursive RRR remains a simple limited-data reference; closure is useful in the studied full-budget nonlinear setting. General structural/individual reliability, causal identification, parameter uncertainty, calibration and real-market validity remain unresolved. Issue #37 is independent and deferred; a separately authorized review is optional, with no new protocol or work started.
+
 ## 4. Evaluation and failure analysis
 
 - Hypothesis: any observed benefit persists across held-out histories and predeclared stress scenarios.
 - Scope: robustness and failure analysis; hidden states may diagnose stress discrimination during evaluation only. Do not use test findings for further tuning without a new held-out test set.
 - Metrics: evaluation-only hidden-state recovery, stress discrimination, and conditional response fidelity as evidence about state/mechanism understanding; forecast error by horizon/regime is complementary. Report variability across seeds/scenarios. Neither forecast superiority nor low latent loss alone establishes understanding.
 - Stopping rule: report the predeclared comparisons, uncertainty, and failure cases, including inconclusive outcomes.
-- Results: Phase I completed fixed-world state/conditional/forecast evaluation and failure analysis. Robustness to changed structure/distributions remains untested.
+- Results: Phase I completed fixed-world evaluation; Phase II completed bounded interacting/nonlinear and stationary-world mismatch/weighting comparisons. Their retained failures prevent a general robustness or individual-reliability conclusion; unseen-law and temporal regime-change robustness remain unestablished.
 - Limitations: synthetic distribution shifts are finite and designed; robustness here does not demonstrate real-market transfer.
 
 ## 5. Further uncertainty and scenario reasoning — contingent
