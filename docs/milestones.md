@@ -1,6 +1,6 @@
 # Proposed research milestones
 
-**Phase I is concluded:** EXP-001–007 and the original fixed linear Gaussian world are summarized in the [consolidated scientific synthesis](research-synthesis.md). The sections below preserve the bounded experiment records and distinguish completed work from remaining proposals. Issue #27 separately authorized the bounded EXP-008 interaction below; any additional work needs its own question, evidence, evaluation design and stopping rule.
+**Phase I is concluded:** EXP-001–007 and the original fixed linear Gaussian world are summarized in the [consolidated scientific synthesis](research-synthesis.md). The sections below preserve the bounded experiment records and distinguish completed work from remaining proposals. Issues #27/#29 separately authorized the bounded EXP-008/009 interactions below; any additional work needs its own question, evidence, evaluation design and stopping rule.
 
 ## 0. Workspace initialization — Issue #1
 
@@ -115,6 +115,15 @@ Possible Phase II directions are richer synthetic economic interactions (preferr
 - Stopping rule: freeze code/protocol, save validation before fresh test, evaluate once, retain all outcomes, validate/document and open the focused PR regardless of outcome; no tuning or further work.
 - Results: forecast feasibility passed, recursive/correct-Kalman conditional ratios 1.023530/1.015135/1.113179 at h1/4/12. Separate alignment passed, off-diagonals .195914/−.000465. H12 conditional reduction versus misspecified Phase I Kalman 71.9113%, paired 95% interval [70.9997%,72.7712%]. Raw state probes and correct coupled Kalman remained better; recursive realized h12 forecast slightly trailed direct RRR/raw OLS. Root 123 inspected; no retuning.
 - Limitations: retraining rather than zero-shot transfer, changed stationary distribution, supplied rank/informative proxies, label-assisted alignment, residual dependence; no causal, nonlinear, structural-uncertainty, scenario or real-market validity claim. Phase I remains intact.
+
+## EXP-009 threshold transmission and quadratic dynamics — Issue #29
+
+- Hypothesis: one minimal quadratic transition improves long-horizon conditional forecasts over the same-encoder/readout affine model in a threshold-transmission world.
+- Scope: separate nonlinear simulator, fixed 400-transition burn-in, train125/350, validation126/75, fresh test127/75; one RRR/affine fit, one quadratic latent transition and prescribed references/probes. [Derivations, frozen protocol and actual results](exp-009.md).
+- Metrics: exact stochastic conditional targets, native realized errors, severe-liquidity/complementary subsets, state diagnostics, rollout finiteness/magnitudes and one root128 paired whole-history bootstrap.
+- Stopping rule: freeze before execution, persist validation before fresh test, evaluate once, retain failures, validate/document and open focused PR regardless of outcome. No tuning or alternatives.
+- Results: primary gate failed. Quadratic/affine conditional ratios h1/4/12 were 1.000000/.901475/2.618608, all forecasts finite. H12 relative reduction −161.8608%, paired 95% interval [−169.0219%,−154.5241%]. Stress h4 improved but h12 worsened in both subsets; direct quadratic raw OLS beat quadratic recursion at h12 but trailed affine. Root 127 inspected; no retuning.
+- Limitations: approximate finite burn-in, supplied rank/informative proxies, fixed linear readout, polynomial misspecification/plug-in recursion and one training realization; cannot isolate failure cause, infer neural necessity, global polynomial stability, causal validity or real-market transfer. All prior records remain intact.
 
 ## 4. Evaluation and failure analysis
 
