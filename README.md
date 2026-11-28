@@ -10,6 +10,8 @@ A minimal research workspace for learning financial market dynamics and reasonin
 
 **EXP-010 result:** [Gaussian moment propagation through frozen quadratic dynamics](docs/exp-010.md) reproduced EXP-009 parameters exactly, then added one encoded innovation covariance. Both separate gates passed: h12 conditional error fell 66.39% versus point recursion and 11.80% versus affine. Residual dependence, remaining bias and approximation limits are retained; no mean-model changes or tuning.
 
+**EXP-011 fixed protocol:** [Twenty-history Gaussian moment propagation](docs/exp-011.md) evaluates exactly three independent training samples against same-budget affine, point, direct RRR and raw OLS references. Practical and mechanistic signals are separate; no research run has occurred at protocol freeze.
+
 ## Research question
 
 Can representations of market history distinguish persistent fundamental stress from transient liquidity stress and capture their conditional dynamics? Forecast error against simple baselines is complementary evidence; forecasting superiority or low latent loss alone does not establish mechanism understanding.
@@ -140,4 +142,4 @@ The substantive **Learn** and educational **Explore** pages are linked from the 
 
 Synthetic experiments test behavior under assumptions we choose. They do not establish real-market validity, causal identification, trading performance, calibrated risk estimates, or investment advice. EXP-001 evaluates only synthetic statistical references; it provides no real-market validation. Preserve negative and inconclusive findings and distinguish oracle information from observable inputs.
 
-Follow [AGENTS.md](AGENTS.md). Each research issue records its hypothesis, scope, metrics, stopping rule, results, and limitations. Issue #31 authorizes only the fixed EXP-010 frozen-mean moment-propagation protocol and its required verification; the single run is complete and root 129 is inspected. Stop after actual-results documentation, validation and the focused PR regardless of outcome. Additional fits/search, evaluation-time smoothing, new frontend functionality, a portfolio risk engine, and generalized experiment infrastructure remain outside this scope. No license has been selected; the owner must decide before one is added.
+Follow [AGENTS.md](AGENTS.md). Each research issue records its hypothesis, scope, metrics, stopping rule, results, and limitations. Issue #33 authorizes only the fixed EXP-011 three-root twenty-history comparison and required verification. EXP-010 remains complete and root 129 inspected; root 134 is reserved for EXP-011. Stop after actual-results documentation, validation and the focused PR regardless of outcome. Additional fits/search, evaluation-time smoothing, new frontend functionality, a portfolio risk engine, and generalized experiment infrastructure remain outside this scope. No license has been selected; the owner must decide before one is added.

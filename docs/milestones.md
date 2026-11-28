@@ -1,6 +1,6 @@
 # Proposed research milestones
 
-**Phase I is concluded:** EXP-001–007 and the original fixed linear Gaussian world are summarized in the [consolidated scientific synthesis](research-synthesis.md). The sections below preserve the bounded experiment records and distinguish completed work from remaining proposals. Issues #27/#29/#31 separately authorized the bounded EXP-008/009/010 experiments below; any additional work needs its own question, evidence, evaluation design and stopping rule.
+**Phase I is concluded:** EXP-001–007 and the original fixed linear Gaussian world are summarized in the [consolidated scientific synthesis](research-synthesis.md). The sections below preserve the bounded experiment records and distinguish completed work from remaining proposals. Issues #27/#29/#31/#33 separately authorized the bounded EXP-008/009/010/011 experiments below; any additional work needs its own question, evidence, evaluation design and stopping rule.
 
 ## 0. Workspace initialization — Issue #1
 
@@ -133,6 +133,15 @@ Possible Phase II directions are richer synthetic economic interactions (preferr
 - Stopping rule: code/protocol freeze, persist validation before fresh test, evaluate once, retain all outcomes, validate/document and open focused PR regardless of result; no tuning or alternatives.
 - Results: all 302 checked parameters matched exactly. Both gates passed: closure/point h4/h12 ratios .945604/.336129; closure/affine .858537/.882039. H12 reduction versus point 66.3871%, paired 95% interval [65.6333%,67.1450%]; versus affine 11.7961% descriptively. Forecasts/covariances valid; nonzero residual correlations, remaining conditional bias and no h1 benefit retained. Root 129 inspected.
 - Limitations: approximate Gaussian closure/iid residual law, fixed observed encoding rather than known true state, one fit/world, no cause isolation of EXP-009 failure, global stability, parameter uncertainty, distribution calibration, causal scenarios or real-market validity. All prior records remain intact.
+
+## EXP-011 twenty-history Gaussian moment propagation — Issue #33
+
+- Hypothesis: moment propagation beats same-budget affine recursion in at least two of three twenty-history fits; a separate mechanistic signal tests correction of point recursion.
+- Scope: unchanged threshold world and methods, training131/132/133 each20 histories, validation126/75, fresh test134/75. [Fixed protocol](exp-011.md).
+- Metrics: conditional/native realized errors, biases, severe/complementary subsets, frozen parameters, residual/covariance/rollout diagnostics, per-root and median/range summaries; one root135 paired whole-history practical bootstrap.
+- Stopping rule: freeze code/protocol, persist all validation before fresh test, evaluate once, retain failures, document/validate and open focused PR regardless of result. No additional budgets, tuning or variants.
+- Results: implementation and toy verification only at freeze; research evaluation pending.
+- Limitations: three training samples, fixed representation/readout, Gaussian/Markov/iid assumptions, finite sampled rollouts, one synthetic mechanism. No paired full-data retention, scarcity causality, adequate absolute accuracy or real-market validity established.
 
 ## 4. Evaluation and failure analysis
 
