@@ -1,6 +1,6 @@
 # Proposed research milestones
 
-**Phase I is concluded:** EXP-001–007 and the original fixed linear Gaussian world are summarized in the [consolidated scientific synthesis](research-synthesis.md). The sections below preserve the bounded experiment records and distinguish completed work from remaining proposals. No Phase II protocol or implementation is authorized here; any future work needs its own question, evidence, evaluation design and stopping rule.
+**Phase I is concluded:** EXP-001–007 and the original fixed linear Gaussian world are summarized in the [consolidated scientific synthesis](research-synthesis.md). The sections below preserve the bounded experiment records and distinguish completed work from remaining proposals. Issue #27 separately authorized the bounded EXP-008 interaction below; any additional work needs its own question, evidence, evaluation design and stopping rule.
 
 ## 0. Workspace initialization — Issue #1
 
@@ -106,6 +106,15 @@
 Documentation-only synthesis verified against all seven committed Markdown/JSON records. Recursive RRR means with direct residual second moments are the best-supported minimal research reference in this world; propagated covariance is a feasible alternative, not demonstrated superiority or a deployment selection. Primary failures in EXP-002/005/006 and the unfavorable direct-baseline comparisons in EXP-007 remain visible.
 
 Possible Phase II directions are richer synthetic economic interactions (preferred candidate, one controlled interaction), structural uncertainty/model reliability, and a separate bounded JEPA investigation. A fixed linear coupling remains linear Gaussian; actual nonlinear or regime-dependent dynamics need a separately specified stable generator. No parameters, experiment protocol, implementation or follow-on issue are chosen. Semantic identification, richer dynamics, structural/parameter uncertainty, conditional/joint calibration, interventions and real-market evidence remain unresolved.
+
+## EXP-008 liquidity-to-fundamental transmission — Issue #27
+
+- Hypothesis: retrained observation-only rank-two RRR and affine dynamics remain useful with one directed interaction; separate label-assisted alignment approximates its transmission.
+- Scope: one separate stationary coupled world, train121/350, validation122/75, fresh test123/75, existing full-budget method and prescribed references/probes. [Derivations, fixed protocol and actual results](exp-008.md).
+- Metrics: conditional/realized native forecasts, state RMSE/R²/discrimination, guarded supervised alignment, spectrum/residual dependence and one root124 paired whole-history contrast.
+- Stopping rule: freeze code/protocol, save validation before fresh test, evaluate once, retain all outcomes, validate/document and open the focused PR regardless of outcome; no tuning or further work.
+- Results: forecast feasibility passed, recursive/correct-Kalman conditional ratios 1.023530/1.015135/1.113179 at h1/4/12. Separate alignment passed, off-diagonals .195914/−.000465. H12 conditional reduction versus misspecified Phase I Kalman 71.9113%, paired 95% interval [70.9997%,72.7712%]. Raw state probes and correct coupled Kalman remained better; recursive realized h12 forecast slightly trailed direct RRR/raw OLS. Root 123 inspected; no retuning.
+- Limitations: retraining rather than zero-shot transfer, changed stationary distribution, supplied rank/informative proxies, label-assisted alignment, residual dependence; no causal, nonlinear, structural-uncertainty, scenario or real-market validity claim. Phase I remains intact.
 
 ## 4. Evaluation and failure analysis
 
