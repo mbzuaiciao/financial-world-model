@@ -1,6 +1,6 @@
 # Proposed research milestones
 
-The synthetic simulator and its implementation verification are complete in Issue #5; learning milestones remain proposals. Issue #3 added the mathematical specification and static educational lesson. Turn each milestone into a bounded research issue before implementation. Predeclare exact configurations, split seeds, metrics, evaluation methods (including alignment/probes), and decision thresholds in that issue; the qualitative stopping rules here do not substitute for those choices. Record results and limitations even when the hypothesis fails.
+**Phase I is concluded:** EXP-001–007 and the original fixed linear Gaussian world are summarized in the [consolidated scientific synthesis](research-synthesis.md). The sections below preserve the bounded experiment records and distinguish completed work from remaining proposals. No Phase II protocol or implementation is authorized here; any future work needs its own question, evidence, evaluation design and stopping rule.
 
 ## 0. Workspace initialization — Issue #1
 
@@ -101,20 +101,26 @@ The synthetic simulator and its implementation verification are complete in Issu
 - Results: provisional feasibility passed 3/3; no mean changes or fit failures. H12 propagated NLL was slightly worse than same-mean direct covariance for every root; median excess +0.000314 nats, paired 95% interval [+0.000208,+0.000395]. Path covariance discrepancies were mixed and residual dependence remained. Root 119 inspected.
 - Limitations: an approximate encoded-process noise law, not an economic state-space identification; marginal feasibility does not establish superior covariance, conditional/joint calibration, real-market validity or portfolio scenarios.
 
+## Phase I closure — Issue #25
+
+Documentation-only synthesis verified against all seven committed Markdown/JSON records. Recursive RRR means with direct residual second moments are the best-supported minimal research reference in this world; propagated covariance is a feasible alternative, not demonstrated superiority or a deployment selection. Primary failures in EXP-002/005/006 and the unfavorable direct-baseline comparisons in EXP-007 remain visible.
+
+Possible Phase II directions are richer synthetic economic interactions (preferred candidate, one controlled interaction), structural uncertainty/model reliability, and a separate bounded JEPA investigation. A fixed linear coupling remains linear Gaussian; actual nonlinear or regime-dependent dynamics need a separately specified stable generator. No parameters, experiment protocol, implementation or follow-on issue are chosen. Semantic identification, richer dynamics, structural/parameter uncertainty, conditional/joint calibration, interventions and real-market evidence remain unresolved.
+
 ## 4. Evaluation and failure analysis
 
 - Hypothesis: any observed benefit persists across held-out histories and predeclared stress scenarios.
 - Scope: robustness and failure analysis; hidden states may diagnose stress discrimination during evaluation only. Do not use test findings for further tuning without a new held-out test set.
 - Metrics: evaluation-only hidden-state recovery, stress discrimination, and conditional response fidelity as evidence about state/mechanism understanding; forecast error by horizon/regime is complementary. Report variability across seeds/scenarios. Neither forecast superiority nor low latent loss alone establishes understanding.
 - Stopping rule: report the predeclared comparisons, uncertainty, and failure cases, including inconclusive outcomes.
-- Results: pending.
+- Results: Phase I completed fixed-world state/conditional/forecast evaluation and failure analysis. Robustness to changed structure/distributions remains untested.
 - Limitations: synthetic distribution shifts are finite and designed; robustness here does not demonstrate real-market transfer.
 
-## 5. Uncertainty and scenario reasoning — contingent
+## 5. Further uncertainty and scenario reasoning — contingent
 
 - Hypothesis: only after predictive value is established, model outputs may support useful uncertainty/scenario reasoning about synthetic portfolio risk.
 - Scope: propose a bounded follow-up; consider Metis integration only after evidence warrants it. No Metis modifications are authorized now.
 - Metrics: propose calibration, interval coverage/sharpness, and scenario sensitivity against simple references before implementation.
 - Stopping rule: proceed only with an explicit hypothesis, evaluation design, and bounded decision threshold; otherwise retain this as a proposal.
-- Results: pending.
+- Results: EXP-006/007 implemented marginal uncertainty and a scalar cumulative-spread diagnostic. Structural/parameter uncertainty, conditional/joint calibration and portfolio scenario reasoning remain unresolved.
 - Limitations: synthetic calibration does not imply valid investment decisions or causal counterfactuals.
