@@ -1,6 +1,6 @@
 # Proposed research milestones
 
-**Phase I is concluded:** EXP-001–007 and the original fixed linear Gaussian world are summarized in the [consolidated scientific synthesis](research-synthesis.md). The sections below preserve the bounded experiment records and distinguish completed work from remaining proposals. Issues #27/#29 separately authorized the bounded EXP-008/009 interactions below; any additional work needs its own question, evidence, evaluation design and stopping rule.
+**Phase I is concluded:** EXP-001–007 and the original fixed linear Gaussian world are summarized in the [consolidated scientific synthesis](research-synthesis.md). The sections below preserve the bounded experiment records and distinguish completed work from remaining proposals. Issues #27/#29/#31 separately authorized the bounded EXP-008/009/010 experiments below; any additional work needs its own question, evidence, evaluation design and stopping rule.
 
 ## 0. Workspace initialization — Issue #1
 
@@ -124,6 +124,15 @@ Possible Phase II directions are richer synthetic economic interactions (preferr
 - Stopping rule: freeze before execution, persist validation before fresh test, evaluate once, retain failures, validate/document and open focused PR regardless of outcome. No tuning or alternatives.
 - Results: primary gate failed. Quadratic/affine conditional ratios h1/4/12 were 1.000000/.901475/2.618608, all forecasts finite. H12 relative reduction −161.8608%, paired 95% interval [−169.0219%,−154.5241%]. Stress h4 improved but h12 worsened in both subsets; direct quadratic raw OLS beat quadratic recursion at h12 but trailed affine. Root 127 inspected; no retuning.
 - Limitations: approximate finite burn-in, supplied rank/informative proxies, fixed linear readout, polynomial misspecification/plug-in recursion and one training realization; cannot isolate failure cause, infer neural necessity, global polynomial stability, causal validity or real-market transfer. All prior records remain intact.
+
+## EXP-010 Gaussian moment closure — Issue #31
+
+- Hypothesis: propagating iid encoded innovation uncertainty through the frozen EXP-009 quadratic map substantially corrects point-recursion error; a separate gate compares practical value against affine recursion.
+- Scope: reproduce one train125/350 mean fit, freeze/hash, estimate one centered residual covariance, validation126/75, fresh test129/75; unchanged simulator and all mean components. [Derivation, fixed protocol and actual results](exp-010.md).
+- Metrics: conditional/native realized errors and biases, severe/complementary subsets, residual diagnostics, covariance PSD/magnitude checks and one root130 bootstrap. No predictive-distribution scores or new state probes.
+- Stopping rule: code/protocol freeze, persist validation before fresh test, evaluate once, retain all outcomes, validate/document and open focused PR regardless of result; no tuning or alternatives.
+- Results: all 302 checked parameters matched exactly. Both gates passed: closure/point h4/h12 ratios .945604/.336129; closure/affine .858537/.882039. H12 reduction versus point 66.3871%, paired 95% interval [65.6333%,67.1450%]; versus affine 11.7961% descriptively. Forecasts/covariances valid; nonzero residual correlations, remaining conditional bias and no h1 benefit retained. Root 129 inspected.
+- Limitations: approximate Gaussian closure/iid residual law, fixed observed encoding rather than known true state, one fit/world, no cause isolation of EXP-009 failure, global stability, parameter uncertainty, distribution calibration, causal scenarios or real-market validity. All prior records remain intact.
 
 ## 4. Evaluation and failure analysis
 
