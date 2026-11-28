@@ -1,6 +1,6 @@
 # Proposed research milestones
 
-**Phase I is concluded:** EXP-001–007 and the original fixed linear Gaussian world are summarized in the [consolidated scientific synthesis](research-synthesis.md). The sections below preserve the bounded experiment records and distinguish completed work from remaining proposals. Issues #27/#29/#31/#33/#35 separately authorized the bounded EXP-008/009/010/011/012 experiments below; any additional work needs its own question, evidence, evaluation design and stopping rule.
+**Phase I is concluded:** EXP-001–007 and the original fixed linear Gaussian world are summarized in the [consolidated scientific synthesis](research-synthesis.md). The sections below preserve the bounded experiment records and distinguish completed work from remaining proposals. Issues #27/#29/#31/#33/#35/#38 separately authorized the bounded EXP-008/009/010/011/012/013 experiments below; any additional work needs its own question, evidence, evaluation design and stopping rule.
 
 ## 0. Workspace initialization — Issue #1
 
@@ -151,6 +151,15 @@ Possible Phase II directions are richer synthetic economic interactions (preferr
 - Stopping rule: freeze code/protocol, persist fits/calibration before tests, mark inspected/evaluate each once, retain all outcomes, document/validate and open focused PR regardless of result. No adaptation, threshold tuning or alternatives.
 - Results: primary residual detection failed; A/B/C alerts 6.0457%/12.5297%/17.7900%, with both shifted-world 50% requirements missed. Marginal comparator also failed, despite higher empirical world AUROCs. Residual C-minus-A alert contrast 11.7443 percentage points, independent-history 95% interval [8.0913,15.3616], excludes zero but does not rescue the gate. Weak within-world score/error associations, poor retained absolute accuracy and conditional/realized reversals remain documented. Roots 138/139/140 inspected; no adaptation or tuning.
 - Limitations: shifted stationary marginals confound dynamics-specific detection; distribution discrimination need not identify inaccurate individual forecasts. No change-point, causal, posterior structural uncertainty, calibration-sample uncertainty or real-market claim.
+
+## EXP-013 competing predictive world models — Issue #38
+
+- Hypothesis: causal likelihood weighting improves h12 conditional spread RMSE by at least 5% versus A-only and equal averaging in both B/C, with at most 5% degradation versus A-only in A.
+- Scope: three fixed existing candidates on train 142/143/144, descriptive validation 145/146/147, fresh tests 148/149/150, one centered training scoring covariance each and C Gaussian moment closure. [Fixed protocol](exp-013.md).
+- Metrics: conditional/native realized errors, each gate criterion, weights/entropy/argmax accuracy, within-world entropy/error Spearman and one root 151 independent-world whole-history bootstrap.
+- Stopping rule: freeze implementation/protocol, persist fits before evaluation and all validation before inspected fresh tests, evaluate once, retain all outcomes, document/validate and open focused PR regardless of outcome. No tuning or adaptation; Issue #37 remains deferred.
+- Results: practical gate failed. Weighted/A-only h12 ratio 1.537966 in A exceeded 1.05; B weighted/equal 1.074130 missed .95, while B weighted/A and both C criteria passed. Equal-world B/C h12 reduction 7.5498%, independent-world whole-history 95% interval [5.2193%, 9.8886%], excludes zero but cannot rescue the failures. All forecasts/covariances valid, zero numerical failures, three fits only; roots 148/149/150 inspected. Matching label-assisted candidates remained stronger; B/C weight ambiguity and nonuniform entropy/error associations retained.
+- Limitations: closed candidate set includes trained examples of every test world; unequal classes/training distributions, approximate dependent scoring densities and Gaussian closure. No posterior calibration, unseen-law identification, causal discovery, parameter uncertainty or real-market claim.
 
 ## 4. Evaluation and failure analysis
 
