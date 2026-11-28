@@ -1,6 +1,6 @@
 # Proposed research milestones
 
-**Phase I and Phase II are concluded.** The [research synthesis](research-synthesis.md) preserves the original Phase I account and appends [Phase II findings — EXP-008–013](research-synthesis.md#phase-ii-research-synthesis--exp-008-through-exp-013). The bounded experiment sections and earlier proposal/verification language below remain historical records. Issue #40 closes Phase II through documentation only; no experimental authorization is active. The project and unresolved scientific questions remain open, including the separately deferred Issue #37. Any future research requires explicit authorization and its own question, evidence, evaluation design and stopping rule.
+**Phase I and Phase II are concluded.** The [research synthesis](research-synthesis.md) preserves the original Phase I account and appends [Phase II findings — EXP-008–013](research-synthesis.md#phase-ii-research-synthesis--exp-008-through-exp-013). The bounded experiment sections and earlier proposal/verification language below remain historical records. Issue #40 closed Phase II through documentation only. Issue #42 separately authorized [EXP-014](exp-014.md), now completed with a failed primary gate (1/3 seeds); the historical synthesis remains unchanged. The project and unresolved scientific questions remain open, including independent Issue #37. Any future research requires explicit authorization and its own question, evidence, evaluation design and stopping rule.
 
 ## 0. Workspace initialization — Issue #1
 
@@ -187,3 +187,12 @@ Possible Phase II directions are richer synthetic economic interactions (preferr
 - Stopping rule: proceed only with an explicit hypothesis, evaluation design, and bounded decision threshold; otherwise retain this as a proposal.
 - Results: EXP-006/007 implemented marginal uncertainty and a scalar cumulative-spread diagnostic. Structural/parameter uncertainty, conditional/joint calibration and portfolio scenario reasoning remain unresolved.
 - Limitations: synthetic calibration does not imply valid investment decisions or causal counterfactuals.
+
+## EXP-014 immediate-target JEPA contrast — Issue #42
+
+- Hypothesis: emphasizing the next observation improves linearly accessible liquidity information without materially worsening fundamentals under the fixed original recipe.
+- Scope: exactly three treatment seeds201/202/203, repeated next-observation target, original frozen checkpoints, fixed RRR/statistical references, train101/350 and descriptive validation102/75, fresh test152/75. [Frozen protocol](exp-014.md).
+- Metrics: matched-seed liquidity ratio≤.80, fundamental ratio≤1.05, BA≥.95 and no collapse for at least2/3; separate compact-usefulness diagnostic, native/conditional errors, embedding checks and only bootstrap153/2000 paired whole-history draws.
+- Stopping rule: freeze code/protocol, retain all three runs and validation before one common test, retain every failure/outcome, document/verify and submit one focused PR, then stop. No tuning, extra seeds, alternatives or follow-on issue.
+- Results: primary target-effect gate failed, 1/3 seeds. Liquidity improvements were 33.5400% / 8.9568% / 12.6066%; all fundamental safeguards, BA and noncollapse checks passed. Median paired reduction 12.6066%, descriptive paired whole-history 95% interval [9.4971%, 15.4748%], excludes zero but does not rescue the gate. Separate compact-usefulness signal also failed (treatment 1/3, original 0/3); both RRRs passed. Seed203 worsened fundamental and all conditional errors. Exactly three runs completed without failures; test152 is inspected. Full metrics, hashes and costs are in the [record](exp-014-results.json).
+- Limitations: repeated targets change covariance/noise/support as well as temporal information; affine probe accessibility is not all information. No proof of persistence bias, causal or real-market claim. Issue #37 remains independent; no further research is authorized.
