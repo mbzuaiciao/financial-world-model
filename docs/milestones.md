@@ -155,10 +155,10 @@ Possible Phase II directions are richer synthetic economic interactions (preferr
 ## EXP-013 competing predictive world models — Issue #38
 
 - Hypothesis: causal likelihood weighting improves h12 conditional spread RMSE by at least 5% versus A-only and equal averaging in both B/C, with at most 5% degradation versus A-only in A.
-- Scope: three fixed existing candidates on train142/143/144, descriptive validation145/146/147, fresh tests148/149/150, one centered training scoring covariance each and C Gaussian moment closure. [Fixed protocol](exp-013.md).
-- Metrics: conditional/native realized errors, each gate criterion, weights/entropy/argmax accuracy, within-world entropy/error Spearman and one root151 independent-world whole-history bootstrap.
+- Scope: three fixed existing candidates on train 142/143/144, descriptive validation 145/146/147, fresh tests 148/149/150, one centered training scoring covariance each and C Gaussian moment closure. [Fixed protocol](exp-013.md).
+- Metrics: conditional/native realized errors, each gate criterion, weights/entropy/argmax accuracy, within-world entropy/error Spearman and one root 151 independent-world whole-history bootstrap.
 - Stopping rule: freeze implementation/protocol, persist fits before evaluation and all validation before inspected fresh tests, evaluate once, retain all outcomes, document/validate and open focused PR regardless of outcome. No tuning or adaptation; Issue #37 remains deferred.
-- Results: planned, not yet scientifically executed at protocol freeze.
+- Results: practical gate failed. Weighted/A-only h12 ratio 1.537966 in A exceeded 1.05; B weighted/equal 1.074130 missed .95, while B weighted/A and both C criteria passed. Equal-world B/C h12 reduction 7.5498%, independent-world whole-history 95% interval [5.2193%, 9.8886%], excludes zero but cannot rescue the failures. All forecasts/covariances valid, zero numerical failures, three fits only; roots 148/149/150 inspected. Matching label-assisted candidates remained stronger; B/C weight ambiguity and nonuniform entropy/error associations retained.
 - Limitations: closed candidate set includes trained examples of every test world; unequal classes/training distributions, approximate dependent scoring densities and Gaussian closure. No posterior calibration, unseen-law identification, causal discovery, parameter uncertainty or real-market claim.
 
 ## 4. Evaluation and failure analysis
