@@ -140,7 +140,7 @@ Possible Phase II directions are richer synthetic economic interactions (preferr
 - Scope: unchanged threshold world and methods, training131/132/133 each20 histories, validation126/75, fresh test134/75. [Fixed protocol](exp-011.md).
 - Metrics: conditional/native realized errors, biases, severe/complementary subsets, frozen parameters, residual/covariance/rollout diagnostics, per-root and median/range summaries; one root135 paired whole-history practical bootstrap.
 - Stopping rule: freeze code/protocol, persist all validation before fresh test, evaluate once, retain failures, document/validate and open focused PR regardless of result. No additional budgets, tuning or variants.
-- Results: implementation and toy verification only at freeze; research evaluation pending.
+- Results: primary practical signal failed (0/3 roots); separate mechanistic signal passed (3/3). Median h12 reduction versus affine 0.9376%, paired 95% interval [−2.6893%, 3.2549%], including zero. Root 132 worsened versus affine; root 133 missed the 5% threshold. All forecasts/covariances valid, remaining biases/residual dependence and mixed subset scores retained. Root 134 inspected; no retuning.
 - Limitations: three training samples, fixed representation/readout, Gaussian/Markov/iid assumptions, finite sampled rollouts, one synthetic mechanism. No paired full-data retention, scarcity causality, adequate absolute accuracy or real-market validity established.
 
 ## 4. Evaluation and failure analysis
