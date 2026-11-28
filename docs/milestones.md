@@ -1,6 +1,6 @@
 # Proposed research milestones
 
-**Phase I is concluded:** EXP-001–007 and the original fixed linear Gaussian world are summarized in the [consolidated scientific synthesis](research-synthesis.md). The sections below preserve the bounded experiment records and distinguish completed work from remaining proposals. Issues #27/#29/#31/#33 separately authorized the bounded EXP-008/009/010/011 experiments below; any additional work needs its own question, evidence, evaluation design and stopping rule.
+**Phase I is concluded:** EXP-001–007 and the original fixed linear Gaussian world are summarized in the [consolidated scientific synthesis](research-synthesis.md). The sections below preserve the bounded experiment records and distinguish completed work from remaining proposals. Issues #27/#29/#31/#33/#35 separately authorized the bounded EXP-008/009/010/011/012 experiments below; any additional work needs its own question, evidence, evaluation design and stopping rule.
 
 ## 0. Workspace initialization — Issue #1
 
@@ -142,6 +142,15 @@ Possible Phase II directions are richer synthetic economic interactions (preferr
 - Stopping rule: freeze code/protocol, persist all validation before fresh test, evaluate once, retain failures, document/validate and open focused PR regardless of result. No additional budgets, tuning or variants.
 - Results: primary practical signal failed (0/3 roots); separate mechanistic signal passed (3/3). Median h12 reduction versus affine 0.9376%, paired 95% interval [−2.6893%, 3.2549%], including zero. Root 132 worsened versus affine; root 133 missed the 5% threshold. All forecasts/covariances valid, remaining biases/residual dependence and mixed subset scores retained. Root 134 inspected; no retuning.
 - Limitations: three training samples, fixed representation/readout, Gaussian/Markov/iid assumptions, finite sampled rollouts, one synthetic mechanism. No paired full-data retention, scarcity causality, adequate absolute accuracy or real-market validity established.
+
+## EXP-012 causal reliability monitor — Issue #35
+
+- Hypothesis: an A-trained model's residual score detects both existing shifted worlds with low A false alerts; individual prediction reliability is a separate descriptive question.
+- Scope: one A136/350 model and training residual/marginal moments, independent A137/75 calibration, frozen tests A138/B139/C140 each75 histories. [Fixed protocol and derivations](exp-012.md).
+- Metrics: causal matched-timestamp scores, per-origin alert fractions, world AUROCs, conditional/realized forecast errors, alert-group risk, calibration-cutoff risk–coverage, within-world Spearman and one root141 independent-history C-minus-A alert bootstrap.
+- Stopping rule: freeze code/protocol, persist fits/calibration before tests, mark inspected/evaluate each once, retain all outcomes, document/validate and open focused PR regardless of result. No adaptation, threshold tuning or alternatives.
+- Results: primary residual detection failed; A/B/C alerts 6.0457%/12.5297%/17.7900%, with both shifted-world 50% requirements missed. Marginal comparator also failed, despite higher empirical world AUROCs. Residual C-minus-A alert contrast 11.7443 percentage points, independent-history 95% interval [8.0913,15.3616], excludes zero but does not rescue the gate. Weak within-world score/error associations, poor retained absolute accuracy and conditional/realized reversals remain documented. Roots 138/139/140 inspected; no adaptation or tuning.
+- Limitations: shifted stationary marginals confound dynamics-specific detection; distribution discrimination need not identify inaccurate individual forecasts. No change-point, causal, posterior structural uncertainty, calibration-sample uncertainty or real-market claim.
 
 ## 4. Evaluation and failure analysis
 
