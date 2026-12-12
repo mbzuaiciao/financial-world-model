@@ -4,6 +4,8 @@ A minimal research workspace for learning financial market dynamics and reasonin
 
 **Start here for the scientific findings:** [Research synthesis — Phase I and Phase II](docs/research-synthesis.md). **Both phases are concluded.** The appended [Phase II synthesis — EXP-008 through EXP-013](docs/research-synthesis.md#phase-ii-research-synthesis--exp-008-through-exp-013) preserves the original Phase I text and all experimental records. It distinguishes bounded nonlinear-propagation gains from failed scarce-data, reliability and weighting gates. The project remains open scientifically; there is no active experimental authorization.
 
+**Gaussian geometry sequence concluded:** [EXP-015–019 synthesis and learning guide](docs/geometry-research-synthesis.md) consolidates the mathematical derivations, mixed findings and adaptive joint NO-GO. No model is selected for deployment and no experimental authorization is active. Future research requires separate explicit authorization.
+
 **Phase II bounded result:** [EXP-008 — liquidity-to-fundamental transmission](docs/exp-008.md) retrains the same RRR/affine method in one directed linear world. Both provisional forecast and separate label-assisted alignment gates passed; raw probes and correct Kalman remain better, and realized forecasts do not uniformly improve. Phase I records are preserved.
 
 **EXP-009 result:** [Threshold transmission and quadratic latent dynamics](docs/exp-009.md) preserves one RRR encoder/readout while adding quadratic transition features. The primary gate failed: h4 conditional error improved, but h12 worsened to 2.619× affine despite finite rollouts. Severe-stress and direct quadratic OLS comparisons remain documented; no retuning.
